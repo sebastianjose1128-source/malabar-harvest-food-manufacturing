@@ -1,0 +1,1667 @@
+/* ================================================================
+   MALABAR HARVEST FOODS — CUSTOMER PORTAL
+   Presentation layer only. ERPNext continues to render and control
+   the portal pages, transaction lists, forms, links and permissions.
+   ================================================================ */
+
+:root {
+    --mh-portal-wine: #74111b;
+    --mh-portal-wine-deep: #4b0910;
+    --mh-portal-gold: #b77736;
+    --mh-portal-gold-soft: #e8c58d;
+    --mh-portal-cream: #fff7eb;
+    --mh-portal-paper: #fffdf8;
+    --mh-portal-ink: #382a25;
+    --mh-portal-muted: #82736a;
+    --mh-portal-line: rgba(116, 17, 27, .10);
+    --mh-portal-shadow: 0 18px 48px rgba(82, 43, 25, .08);
+    --mh-portal-radius: 22px;
+}
+
+/* Scope every rule to customer-facing routes only. */
+body.mh-customer-portal {
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--mh-portal-ink);
+    background:
+        radial-gradient(ellipse at 8% 10%, rgba(235, 206, 158, .24), transparent 31%),
+        radial-gradient(ellipse at 92% 18%, rgba(231, 202, 159, .20), transparent 30%),
+        linear-gradient(135deg, #fff9ef 0%, #fbf3e7 54%, #fffaf3 100%) !important;
+    font-family: "Inter", "Poppins", "Segoe UI", sans-serif;
+}
+
+body.mh-customer-portal * {
+    box-sizing: border-box;
+}
+
+body.mh-customer-portal a {
+    color: var(--mh-portal-wine);
+    transition: color .22s ease, background-color .22s ease, border-color .22s ease;
+}
+
+/* Website navbar — matches the login page's cream / wine / gold identity. */
+body.mh-customer-portal .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    min-height: 76px;
+    padding: 8px 0;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(116, 17, 27, .08) !important;
+    background: rgba(255, 250, 242, .90) !important;
+    box-shadow: 0 8px 28px rgba(76, 38, 22, .045);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+body.mh-customer-portal .navbar .container,
+body.mh-customer-portal .navbar .container-fluid {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 34px);
+}
+
+.mh-portal-brand {
+    display: inline-flex !important;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    margin: 0 18px 0 0;
+    color: var(--mh-portal-wine) !important;
+    text-decoration: none !important;
+}
+
+.mh-portal-brand:hover {
+    color: var(--mh-portal-wine-deep) !important;
+    text-decoration: none !important;
+}
+
+.mh-portal-brand-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #8c1b26, #5b0b13);
+    box-shadow: 0 8px 18px rgba(91, 11, 19, .17);
+}
+
+.mh-portal-brand-mark svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: #f5dcae;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mh-portal-brand-copy {
+    display: grid;
+    gap: 2px;
+    line-height: 1;
+}
+
+.mh-portal-brand-copy strong {
+    color: var(--mh-portal-wine);
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 1.25px;
+}
+
+.mh-portal-brand-copy small {
+    color: #9a6b3e;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 3px;
+}
+
+body.mh-customer-portal .navbar .navbar-nav,
+body.mh-customer-portal .navbar .nav {
+    align-items: center;
+    gap: 5px;
+}
+
+body.mh-customer-portal .navbar .navbar-nav > li > a,
+body.mh-customer-portal .navbar .nav > li > a {
+    padding: 11px 16px !important;
+    border-radius: 999px;
+    color: #71594b !important;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+body.mh-customer-portal .navbar .navbar-nav > li > a:hover,
+body.mh-customer-portal .navbar .nav > li > a:hover,
+body.mh-customer-portal .navbar .navbar-nav > li.active > a,
+body.mh-customer-portal .navbar .nav > li.active > a {
+    color: var(--mh-portal-wine) !important;
+    background: rgba(116, 17, 27, .07) !important;
+}
+
+body.mh-customer-portal .navbar .dropdown-toggle,
+body.mh-customer-portal .navbar .avatar {
+    border-radius: 999px;
+}
+
+/* Full-width welcome banner injected above the existing portal content. */
+.mh-portal-welcome {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 206px;
+    margin: 30px auto 26px;
+    padding: clamp(24px, 4vw, 44px) clamp(24px, 4.5vw, 54px);
+    overflow: hidden;
+    isolation: isolate;
+    border: 1px solid rgba(183, 119, 54, .14);
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at 82% 20%, rgba(230, 197, 141, .26), transparent 27%),
+        linear-gradient(115deg, #fff5e5 0%, #fffaf2 53%, #f8ead8 100%);
+    box-shadow: var(--mh-portal-shadow);
+    animation: mh-portal-rise .72s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.mh-portal-welcome::before {
+    position: absolute;
+    z-index: -1;
+    top: -76px;
+    right: 15%;
+    width: 330px;
+    height: 330px;
+    border: 1px solid rgba(183, 119, 54, .14);
+    border-radius: 50%;
+    content: "";
+    box-shadow: 0 0 0 27px rgba(183, 119, 54, .025), 0 0 0 55px rgba(183, 119, 54, .02);
+    animation: mh-portal-orbit 26s linear infinite;
+}
+
+.mh-portal-welcome::after {
+    position: absolute;
+    z-index: -1;
+    right: 31%;
+    bottom: -92px;
+    width: 300px;
+    height: 170px;
+    border: 1px solid rgba(183, 119, 54, .14);
+    border-radius: 50%;
+    content: "";
+    transform: rotate(-18deg);
+}
+
+.mh-portal-welcome-copy {
+    position: relative;
+    z-index: 2;
+    max-width: 660px;
+}
+
+.mh-portal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 13px;
+    color: #8b6339;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.mh-portal-eyebrow::before {
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--mh-portal-wine);
+    content: "";
+}
+
+.mh-portal-welcome h1 {
+    margin: 0;
+    color: var(--mh-portal-wine);
+    font-size: clamp(28px, 3.2vw, 43px);
+    font-weight: 900;
+    letter-spacing: -1.7px;
+    line-height: 1.08;
+}
+
+.mh-portal-welcome h1 em {
+    color: var(--mh-portal-gold);
+    font-style: normal;
+}
+
+.mh-portal-welcome p {
+    max-width: 520px;
+    margin: 13px 0 0;
+    color: #74645a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.mh-portal-welcome-art {
+    position: absolute;
+    z-index: 1;
+    right: clamp(12px, 5vw, 58px);
+    bottom: -10px;
+    display: grid;
+    width: min(30%, 270px);
+    height: 198px;
+    place-items: center;
+    pointer-events: none;
+}
+
+.mh-portal-welcome-art img {
+    display: block;
+    width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 15px 20px rgba(83, 39, 17, .13));
+    transform-origin: 50% 88%;
+    animation: mh-portal-float 5.8s ease-in-out infinite;
+}
+
+.mh-portal-sparkle {
+    position: absolute;
+    z-index: 2;
+    color: #b77a39;
+    opacity: .75;
+    animation: mh-portal-twinkle 3.5s ease-in-out infinite;
+}
+
+.mh-portal-sparkle-a { top: 24px; left: 12%; font-size: 20px; }
+.mh-portal-sparkle-b { top: 72px; right: 9%; font-size: 16px; animation-delay: 1.1s; }
+.mh-portal-sparkle-c { bottom: 44px; left: 24%; font-size: 13px; animation-delay: 1.9s; }
+
+/* Standard Frappe portal two-column layout. */
+body.mh-customer-portal #page-orders,
+body.mh-customer-portal #page-invoices,
+body.mh-customer-portal #page-shipments,
+body.mh-customer-portal #page-issues,
+body.mh-customer-portal #page-addresses,
+body.mh-customer-portal #page-timesheets,
+body.mh-customer-portal #page-quotations,
+body.mh-customer-portal #page-order,
+body.mh-customer-portal #page-issue,
+body.mh-customer-portal #page-address {
+    padding-bottom: 54px;
+}
+
+body.mh-customer-portal .sidebar-column {
+    padding: 0 20px 24px 0;
+}
+
+body.mh-customer-portal .main-column {
+    min-width: 0;
+    padding-bottom: 28px;
+}
+
+body.mh-customer-portal .sidebar-column .web-sidebar,
+body.mh-customer-portal .sidebar-column .sidebar,
+body.mh-customer-portal .sidebar-column .portal-sidebar,
+body.mh-customer-portal .sidebar-column .standard-sidebar,
+body.mh-customer-portal .sidebar-column > div {
+    padding: 16px 12px;
+    border: 1px solid rgba(116, 17, 27, .08);
+    border-radius: 21px;
+    background: rgba(255, 253, 248, .88);
+    box-shadow: 0 12px 30px rgba(82, 43, 25, .045);
+}
+
+body.mh-customer-portal .sidebar-column a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 42px;
+    margin: 3px 0;
+    padding: 9px 12px !important;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: #745e51 !important;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none !important;
+    transition: transform .2s ease, color .2s ease, background .2s ease, border-color .2s ease;
+}
+
+body.mh-customer-portal .sidebar-column a:hover,
+body.mh-customer-portal .sidebar-column a.mh-portal-active {
+    color: var(--mh-portal-wine) !important;
+    border-color: rgba(116, 17, 27, .08);
+    background: linear-gradient(100deg, rgba(116, 17, 27, .075), rgba(183, 119, 54, .055));
+    transform: translateX(3px);
+}
+
+.mh-portal-nav-icon {
+    display: inline-grid;
+    width: 25px;
+    height: 25px;
+    flex: 0 0 25px;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--mh-portal-wine);
+    background: rgba(183, 119, 54, .12);
+}
+
+.mh-portal-nav-icon svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Main page titles and content surfaces. */
+body.mh-customer-portal .page-header-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 5px 0 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(116, 17, 27, .09);
+}
+
+body.mh-customer-portal .page-header h1,
+body.mh-customer-portal .page-header h2,
+body.mh-customer-portal .page-header h3,
+body.mh-customer-portal .main-column h1,
+body.mh-customer-portal .main-column h2 {
+    color: var(--mh-portal-wine);
+    font-weight: 850;
+    letter-spacing: -.8px;
+}
+
+body.mh-customer-portal .page_content {
+    color: var(--mh-portal-ink);
+}
+
+body.mh-customer-portal .page_content > .row,
+body.mh-customer-portal .page_content .order-container,
+body.mh-customer-portal .page_content .web-form-wrapper,
+body.mh-customer-portal .page_content .web-form {
+    border-radius: var(--mh-portal-radius);
+}
+
+/* Search bars and filters. */
+body.mh-customer-portal .page_content input[type="text"],
+body.mh-customer-portal .page_content input[type="search"],
+body.mh-customer-portal .page_content input[type="email"],
+body.mh-customer-portal .page_content input[type="tel"],
+body.mh-customer-portal .page_content input[type="number"],
+body.mh-customer-portal .page_content select,
+body.mh-customer-portal .page_content textarea,
+body.mh-customer-portal .page_content .form-control,
+body.mh-customer-portal .page_content .list-search {
+    min-height: 43px;
+    border: 1px solid rgba(116, 17, 27, .12) !important;
+    border-radius: 12px !important;
+    color: var(--mh-portal-ink) !important;
+    background: #fffdfa !important;
+    box-shadow: none !important;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+body.mh-customer-portal .page_content input:focus,
+body.mh-customer-portal .page_content select:focus,
+body.mh-customer-portal .page_content textarea:focus,
+body.mh-customer-portal .page_content .form-control:focus {
+    border-color: rgba(116, 17, 27, .48) !important;
+    box-shadow: 0 0 0 4px rgba(116, 17, 27, .07) !important;
+}
+
+/* Website lists: keep Frappe's existing result markup and links intact. */
+body.mh-customer-portal .website-list {
+    margin-top: 13px;
+}
+
+body.mh-customer-portal .website-list .result > *,
+body.mh-customer-portal .website-list .list-row-container,
+body.mh-customer-portal .website-list .result .list-row {
+    border: 1px solid rgba(116, 17, 27, .075) !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, .90) !important;
+    box-shadow: 0 8px 22px rgba(82, 43, 25, .035);
+    transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+body.mh-customer-portal .website-list .result > * {
+    margin: 0 0 11px !important;
+    padding: 15px 17px !important;
+}
+
+body.mh-customer-portal .website-list .result > *:hover,
+body.mh-customer-portal .website-list .list-row-container:hover,
+body.mh-customer-portal .website-list .result .list-row:hover {
+    border-color: rgba(183, 119, 54, .30) !important;
+    box-shadow: 0 14px 28px rgba(82, 43, 25, .075);
+    transform: translateY(-2px);
+}
+
+body.mh-customer-portal .website-list .result > *:nth-child(1) { animation-delay: .04s; }
+body.mh-customer-portal .website-list .result > *:nth-child(2) { animation-delay: .09s; }
+body.mh-customer-portal .website-list .result > *:nth-child(3) { animation-delay: .14s; }
+body.mh-customer-portal .website-list .result > *:nth-child(4) { animation-delay: .19s; }
+body.mh-customer-portal .website-list .result > *:nth-child(5) { animation-delay: .24s; }
+
+body.mh-customer-portal .website-list .result > *,
+body.mh-customer-portal .website-list .list-row-container {
+    animation: mh-portal-rise .48s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+body.mh-customer-portal .empty-apps-state {
+    margin: 18px 0;
+    padding: 46px 22px;
+    border: 1px dashed rgba(183, 119, 54, .35);
+    border-radius: 20px;
+    color: var(--mh-portal-muted);
+    background: rgba(255, 253, 248, .68);
+}
+
+/* Order / invoice / shipment detail pages. */
+body.mh-customer-portal .transaction-subheading {
+    margin-top: 0 !important;
+    padding: 15px 18px;
+    border: 1px solid rgba(116, 17, 27, .07);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .75);
+}
+
+body.mh-customer-portal .indicator-container {
+    align-items: center;
+    margin: 14px 0 18px !important;
+    padding: 13px 17px;
+    border: 1px solid rgba(116, 17, 27, .07);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .82);
+}
+
+body.mh-customer-portal .indicator-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 29px;
+    padding: 5px 12px;
+    border: 1px solid rgba(183, 119, 54, .17);
+    border-radius: 99px;
+    color: var(--mh-portal-wine) !important;
+    background: rgba(183, 119, 54, .12) !important;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+body.mh-customer-portal .order-container,
+body.mh-customer-portal .order-item-table,
+body.mh-customer-portal .terms-and-condition {
+    margin-top: 15px;
+    padding: 20px;
+    border: 1px solid rgba(116, 17, 27, .08);
+    border-radius: 19px;
+    background: rgba(255, 255, 255, .91);
+    box-shadow: 0 10px 28px rgba(82, 43, 25, .045);
+}
+
+body.mh-customer-portal .order-items {
+    align-items: center;
+    padding: 14px 8px;
+    border-bottom: 1px solid rgba(116, 17, 27, .07);
+}
+
+body.mh-customer-portal .order-item-header {
+    color: #94745b !important;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+body.mh-customer-portal .order-item-name,
+body.mh-customer-portal .order-rate {
+    color: var(--mh-portal-ink);
+}
+
+body.mh-customer-portal .order-image img,
+body.mh-customer-portal .order-image .product-image {
+    border-radius: 12px;
+}
+
+body.mh-customer-portal .no-image-cart-item {
+    display: grid;
+    min-height: 70px !important;
+    place-items: center;
+    border-radius: 12px;
+    color: var(--mh-portal-wine);
+    background: #fbf0df;
+    font-weight: 850;
+}
+
+/* Buttons — retain original actions, forms, submit handlers and URLs. */
+body.mh-customer-portal .btn-primary,
+body.mh-customer-portal .btn.btn-primary,
+body.mh-customer-portal button[type="submit"],
+body.mh-customer-portal #pay-for-order {
+    border: 0 !important;
+    border-radius: 12px !important;
+    color: #fff !important;
+    background: linear-gradient(115deg, #74111b, #941d28) !important;
+    box-shadow: 0 8px 18px rgba(91, 7, 11, .15);
+    font-weight: 750;
+    transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+
+body.mh-customer-portal .btn-primary:hover,
+body.mh-customer-portal .btn.btn-primary:hover,
+body.mh-customer-portal button[type="submit"]:hover,
+body.mh-customer-portal #pay-for-order:hover {
+    color: #fff !important;
+    filter: saturate(1.08);
+    box-shadow: 0 12px 24px rgba(91, 7, 11, .22);
+    transform: translateY(-2px);
+}
+
+body.mh-customer-portal .btn-secondary,
+body.mh-customer-portal .btn-light,
+body.mh-customer-portal .btn-default {
+    border: 1px solid rgba(116, 17, 27, .10) !important;
+    border-radius: 12px !important;
+    color: var(--mh-portal-wine) !important;
+    background: rgba(255, 255, 255, .82) !important;
+    font-weight: 700;
+}
+
+/* Forms and address management. */
+body.mh-customer-portal .web-form,
+body.mh-customer-portal .web-form-wrapper,
+body.mh-customer-portal .form-section,
+body.mh-customer-portal .address-card,
+body.mh-customer-portal .card {
+    border: 1px solid rgba(116, 17, 27, .08) !important;
+    border-radius: 18px !important;
+    background: rgba(255, 255, 255, .90) !important;
+    box-shadow: 0 10px 28px rgba(82, 43, 25, .045);
+}
+
+body.mh-customer-portal .web-form,
+body.mh-customer-portal .web-form-wrapper {
+    padding: clamp(16px, 2.4vw, 28px);
+}
+
+body.mh-customer-portal .form-section {
+    margin-bottom: 16px;
+    padding: 18px;
+}
+
+body.mh-customer-portal label,
+body.mh-customer-portal .control-label {
+    color: #624b40;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+body.mh-customer-portal table {
+    border-color: rgba(116, 17, 27, .08) !important;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+body.mh-customer-portal table thead th {
+    color: #8b6b50;
+    background: #fcf5ea;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+}
+
+body.mh-customer-portal table tbody tr:hover {
+    background: rgba(183, 119, 54, .055);
+}
+
+/* Product catalogue and webshop surfaces. */
+body.mh-customer-portal .product-card,
+body.mh-customer-portal .product-item,
+body.mh-customer-portal .product-box,
+body.mh-customer-portal .product-list-item,
+body.mh-customer-portal .item-card,
+body.mh-customer-portal .product-image-wrapper {
+    border: 1px solid rgba(116, 17, 27, .08);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 10px 28px rgba(82, 43, 25, .055);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+body.mh-customer-portal .product-card:hover,
+body.mh-customer-portal .product-item:hover,
+body.mh-customer-portal .product-box:hover,
+body.mh-customer-portal .product-list-item:hover,
+body.mh-customer-portal .item-card:hover {
+    border-color: rgba(183, 119, 54, .32);
+    box-shadow: 0 18px 36px rgba(82, 43, 25, .10);
+    transform: translateY(-5px);
+}
+
+body.mh-customer-portal .product-card img,
+body.mh-customer-portal .product-item img,
+body.mh-customer-portal .product-box img,
+body.mh-customer-portal .product-list-item img {
+    border-radius: 15px;
+    transition: transform .35s ease;
+}
+
+body.mh-customer-portal .product-card:hover img,
+body.mh-customer-portal .product-item:hover img,
+body.mh-customer-portal .product-box:hover img,
+body.mh-customer-portal .product-list-item:hover img {
+    transform: scale(1.035);
+}
+
+/* Cart / profile / footer details. */
+body.mh-customer-portal .cart-icon,
+body.mh-customer-portal .navbar .shopping-cart,
+body.mh-customer-portal .navbar .dropdown-toggle {
+    transition: transform .2s ease;
+}
+
+body.mh-customer-portal .cart-icon:hover,
+body.mh-customer-portal .navbar .shopping-cart:hover,
+body.mh-customer-portal .navbar .dropdown-toggle:hover {
+    transform: translateY(-2px);
+}
+
+body.mh-customer-portal footer,
+body.mh-customer-portal .web-footer {
+    margin-top: 42px;
+    border-top: 1px solid rgba(116, 17, 27, .08);
+    color: #8a7668;
+    background: rgba(255, 250, 242, .78);
+}
+
+body.mh-customer-portal .page-breadcrumbs,
+body.mh-customer-portal .breadcrumb {
+    color: #9b8067;
+}
+
+body.mh-customer-portal .breadcrumb a {
+    color: var(--mh-portal-wine);
+    font-weight: 650;
+}
+
+/* Decorative reveal and float motion. */
+@keyframes mh-portal-rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mh-portal-float {
+    0%, 100% { transform: translateY(0) rotate(-1deg); }
+    50% { transform: translateY(-9px) rotate(1deg); }
+}
+
+@keyframes mh-portal-orbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes mh-portal-twinkle {
+    0%, 100% { opacity: .35; transform: scale(.85) rotate(0deg); }
+    50% { opacity: .95; transform: scale(1.14) rotate(16deg); }
+}
+
+/* Responsive customer portal. */
+@media (max-width: 991px) {
+    .mh-portal-welcome {
+        min-height: 180px;
+        margin-top: 22px;
+    }
+
+    .mh-portal-welcome-art {
+        right: 10px;
+        width: 25%;
+        opacity: .72;
+    }
+
+    body.mh-customer-portal .sidebar-column {
+        padding-right: 0;
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    body.mh-customer-portal .navbar {
+        min-height: 64px;
+    }
+
+    body.mh-customer-portal .navbar .container,
+    body.mh-customer-portal .navbar .container-fluid {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .mh-portal-brand {
+        min-height: 40px;
+        margin-right: 4px;
+    }
+
+    .mh-portal-brand-mark {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        border-radius: 11px;
+    }
+
+    .mh-portal-brand-copy strong { font-size: 10px; }
+    .mh-portal-brand-copy small { font-size: 8px; }
+
+    .mh-portal-welcome {
+        min-height: 164px;
+        margin: 17px auto 18px;
+        padding: 23px 21px;
+        border-radius: 21px;
+    }
+
+    .mh-portal-welcome h1 {
+        max-width: 82%;
+        font-size: 28px;
+    }
+
+    .mh-portal-welcome p {
+        max-width: 78%;
+        font-size: 12px;
+    }
+
+    .mh-portal-welcome-art {
+        right: -10px;
+        bottom: -3px;
+        width: 30%;
+        height: 125px;
+        opacity: .48;
+    }
+
+    body.mh-customer-portal .sidebar-column a {
+        min-height: 39px;
+    }
+
+    body.mh-customer-portal .order-container,
+    body.mh-customer-portal .order-item-table {
+        padding: 13px;
+    }
+
+    body.mh-customer-portal .page-header-wrapper {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.mh-customer-portal *,
+    body.mh-customer-portal *::before,
+    body.mh-customer-portal *::after,
+    .mh-portal-welcome,
+    .mh-portal-welcome-art img,
+    .mh-portal-sparkle {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* Route-specific corrections: product catalogue and generated issue pages. */
+body.mh-customer-portal.mh-route-products #page-all-products,
+body.mh-customer-portal.mh-route-products #page-products,
+body.mh-customer-portal.mh-route-products .page_content {
+    color: var(--mh-portal-ink);
+}
+
+body.mh-customer-portal.mh-route-products .page-header,
+body.mh-customer-portal.mh-route-products h1,
+body.mh-customer-portal.mh-route-products h2,
+body.mh-customer-portal.mh-route-products h3 {
+    color: var(--mh-portal-wine);
+    font-weight: 850;
+}
+
+body.mh-customer-portal.mh-route-products .product-listing,
+body.mh-customer-portal.mh-route-products .product-list,
+body.mh-customer-portal.mh-route-products #product-listing,
+body.mh-customer-portal.mh-route-products .products-list {
+    gap: 18px;
+}
+
+body.mh-customer-portal.mh-route-products .product-item,
+body.mh-customer-portal.mh-route-products .product-card,
+body.mh-customer-portal.mh-route-products .product-list-item,
+body.mh-customer-portal.mh-route-products .item-card,
+body.mh-customer-portal.mh-route-products .product-item-card,
+body.mh-customer-portal.mh-route-products .product-listing .item {
+    overflow: hidden;
+    border: 1px solid rgba(116, 17, 27, .09) !important;
+    border-radius: 20px !important;
+    background: rgba(255, 253, 248, .94) !important;
+    box-shadow: 0 12px 30px rgba(82, 43, 25, .055) !important;
+    transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+
+body.mh-customer-portal.mh-route-products .product-item:hover,
+body.mh-customer-portal.mh-route-products .product-card:hover,
+body.mh-customer-portal.mh-route-products .product-list-item:hover,
+body.mh-customer-portal.mh-route-products .item-card:hover,
+body.mh-customer-portal.mh-route-products .product-item-card:hover,
+body.mh-customer-portal.mh-route-products .product-listing .item:hover {
+    border-color: rgba(183, 119, 54, .35) !important;
+    box-shadow: 0 18px 38px rgba(82, 43, 25, .10) !important;
+    transform: translateY(-4px);
+}
+
+body.mh-customer-portal.mh-route-products .product-item img,
+body.mh-customer-portal.mh-route-products .product-card img,
+body.mh-customer-portal.mh-route-products .product-list-item img,
+body.mh-customer-portal.mh-route-products .item-card img,
+body.mh-customer-portal.mh-route-products .product-item-card img {
+    border-radius: 14px;
+    transition: transform .35s ease;
+}
+
+body.mh-customer-portal.mh-route-products .product-item:hover img,
+body.mh-customer-portal.mh-route-products .product-card:hover img,
+body.mh-customer-portal.mh-route-products .product-list-item:hover img,
+body.mh-customer-portal.mh-route-products .item-card:hover img,
+body.mh-customer-portal.mh-route-products .product-item-card:hover img {
+    transform: scale(1.045);
+}
+
+.mh-portal-route-nav {
+    display: grid;
+    gap: 3px;
+    margin-top: 14px;
+    padding: 15px 12px;
+    border: 1px solid rgba(116, 17, 27, .08);
+    border-radius: 20px;
+    background: rgba(255, 253, 248, .92);
+    box-shadow: 0 12px 30px rgba(82, 43, 25, .05);
+    animation: mh-portal-rise .5s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.mh-portal-route-nav-heading {
+    padding: 2px 12px 8px;
+    color: #987655;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.35px;
+    text-transform: uppercase;
+}
+
+body.mh-customer-portal .mh-portal-route-nav a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 39px;
+    margin: 1px 0;
+    padding: 8px 10px !important;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: #745e51 !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+body.mh-customer-portal .mh-portal-route-nav a:hover,
+body.mh-customer-portal .mh-portal-route-nav a.mh-portal-active {
+    color: var(--mh-portal-wine) !important;
+    border-color: rgba(116, 17, 27, .08);
+    background: linear-gradient(100deg, rgba(116, 17, 27, .075), rgba(183, 119, 54, .055));
+    transform: translateX(2px);
+}
+
+@media (max-width: 991px) {
+    .mh-portal-route-nav { margin-top: 12px; }
+}
+
+
+/* =====================================================================
+   MALABAR HARVEST — PORTAL ALIGNMENT & MOTION PASS
+   Overrides are deliberately scoped to the customer portal only.
+   The ERPNext-rendered content, routes and transaction handlers remain intact.
+   ===================================================================== */
+
+:root {
+    --mh-portal-wine: #5b070b;
+    --mh-portal-wine-deep: #390407;
+    --mh-portal-gold: #b77736;
+    --mh-portal-gold-soft: #d6ad68;
+    --mh-portal-cream: #fbf6ed;
+    --mh-portal-paper: #fffdf8;
+    --mh-portal-ink: #30221d;
+    --mh-portal-muted: #82736a;
+    --mh-portal-line: rgba(91, 7, 11, .10);
+    --mh-portal-shadow: 0 20px 52px rgba(57, 4, 7, .085);
+}
+
+body.mh-customer-portal {
+    background:
+        radial-gradient(ellipse at 12% 7%, rgba(214, 173, 104, .20), transparent 31%),
+        radial-gradient(ellipse at 92% 18%, rgba(91, 7, 11, .045), transparent 29%),
+        linear-gradient(125deg, #fbf3e6 0%, #fffaf2 52%, #f8efdf 100%) !important;
+    color: var(--mh-portal-ink);
+    font-family: "Poppins", "Inter", "Segoe UI", sans-serif;
+}
+
+/* Keep the portal header centered and consistent with the login composition. */
+body.mh-customer-portal .navbar .container,
+body.mh-customer-portal .navbar .container-fluid {
+    width: min(1170px, calc(100% - 36px)) !important;
+    max-width: 1170px !important;
+    min-height: 62px;
+    margin-right: auto !important;
+    margin-left: auto !important;
+}
+
+body.mh-customer-portal .navbar {
+    min-height: 76px;
+    background: rgba(255, 250, 242, .94) !important;
+    border-bottom: 1px solid rgba(91, 7, 11, .075) !important;
+    box-shadow: 0 8px 26px rgba(57, 4, 7, .045);
+}
+
+.mh-portal-brand-mark {
+    background: linear-gradient(145deg, #5b070b, #941a22) !important;
+    box-shadow: 0 9px 22px rgba(91, 7, 11, .20) !important;
+}
+
+/* Fix the narrow hero inherited from half-width webshop columns.
+   The JS now places the banner in the shared main-section container. */
+.mh-portal-welcome {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: min(1080px, calc(100vw - 40px)) !important;
+    max-width: none !important;
+    min-height: 202px !important;
+    margin: 28px auto 30px !important;
+    padding: 34px clamp(28px, 4.2vw, 54px) !important;
+    border: 1px solid rgba(214, 173, 104, .34) !important;
+    border-radius: 27px !important;
+    background:
+        radial-gradient(circle at 82% 18%, rgba(214, 173, 104, .20), transparent 27%),
+        linear-gradient(115deg, #fff5e5 0%, #fffaf2 56%, #f7ead8 100%) !important;
+    box-shadow: 0 24px 60px rgba(57, 4, 7, .075) !important;
+}
+
+.mh-portal-welcome-copy {
+    position: relative !important;
+    z-index: 3 !important;
+    width: min(68%, 690px) !important;
+    max-width: 690px !important;
+    padding-right: 12px;
+}
+
+.mh-portal-welcome h1 {
+    max-width: 690px !important;
+    font-size: clamp(31px, 3.05vw, 46px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -1.55px !important;
+    text-wrap: balance;
+}
+
+.mh-portal-welcome h1 em {
+    color: #b77736 !important;
+}
+
+.mh-portal-welcome p {
+    max-width: 560px !important;
+    margin-top: 13px !important;
+    color: #77645a !important;
+    font-size: 13px !important;
+    line-height: 1.75 !important;
+}
+
+.mh-portal-welcome-art {
+    right: 34px !important;
+    bottom: -8px !important;
+    width: min(29%, 292px) !important;
+    height: 194px !important;
+    opacity: .98;
+}
+
+.mh-portal-welcome-art img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain !important;
+    filter: drop-shadow(0 17px 22px rgba(83, 39, 17, .15));
+}
+
+.mh-portal-eyebrow {
+    color: #8b6339 !important;
+    font-size: 10px !important;
+    letter-spacing: 1.8px !important;
+}
+
+/* Normalize the shared content width and prevent columns from collapsing. */
+body.mh-customer-portal .main-section > .container,
+body.mh-customer-portal .main-section > .container-fluid {
+    width: min(1170px, calc(100% - 36px));
+    max-width: 1170px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+body.mh-customer-portal .page_content,
+body.mh-customer-portal .main-column,
+body.mh-customer-portal .web-page-content {
+    min-width: 0;
+    color: var(--mh-portal-ink);
+}
+
+body.mh-customer-portal .sidebar-column {
+    min-width: 0;
+}
+
+body.mh-customer-portal .page-header-wrapper {
+    align-items: center;
+    gap: 18px;
+    margin: 8px 0 22px;
+}
+
+body.mh-customer-portal .page-header h1,
+body.mh-customer-portal .page-header h2,
+body.mh-customer-portal .main-column h1,
+body.mh-customer-portal .main-column h2,
+body.mh-customer-portal .page_content h1,
+body.mh-customer-portal .page_content h2 {
+    color: var(--mh-portal-wine) !important;
+    font-weight: 850 !important;
+    letter-spacing: -.75px;
+}
+
+/* Sidebar navigation — common spacing and an active state across all pages. */
+body.mh-customer-portal .sidebar-column .web-sidebar,
+body.mh-customer-portal .sidebar-column .sidebar,
+body.mh-customer-portal .sidebar-column .portal-sidebar,
+body.mh-customer-portal .sidebar-column .standard-sidebar,
+body.mh-customer-portal .mh-portal-route-nav {
+    border: 1px solid rgba(91, 7, 11, .075) !important;
+    border-radius: 21px !important;
+    background: rgba(255, 253, 248, .91) !important;
+    box-shadow: 0 14px 34px rgba(57, 4, 7, .055) !important;
+    backdrop-filter: blur(12px);
+}
+
+body.mh-customer-portal .sidebar-column a,
+body.mh-customer-portal .mh-portal-route-nav a {
+    min-height: 42px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+body.mh-customer-portal .sidebar-column a:hover,
+body.mh-customer-portal .sidebar-column a.mh-portal-active,
+body.mh-customer-portal .mh-portal-route-nav a:hover,
+body.mh-customer-portal .mh-portal-route-nav a.mh-portal-active {
+    color: var(--mh-portal-wine) !important;
+    background: linear-gradient(100deg, rgba(91, 7, 11, .085), rgba(214, 173, 104, .13)) !important;
+}
+
+/* Product catalogue: consistent width, aligned controls and premium cards. */
+body.mh-customer-portal.mh-route-products #page-all-products,
+body.mh-customer-portal.mh-route-products #page-products {
+    width: 100%;
+    max-width: 100%;
+}
+
+body.mh-customer-portal.mh-route-products #page-all-products .page_content,
+body.mh-customer-portal.mh-route-products #page-products .page_content {
+    width: 100%;
+    max-width: 1170px;
+    margin: 0 auto;
+}
+
+body.mh-customer-portal.mh-route-products #page-all-products h1,
+body.mh-customer-portal.mh-route-products #page-all-products h2,
+body.mh-customer-portal.mh-route-products #page-products h1,
+body.mh-customer-portal.mh-route-products #page-products h2 {
+    color: var(--mh-portal-wine) !important;
+}
+
+body.mh-customer-portal.mh-route-products #page-all-products .product-listing,
+body.mh-customer-portal.mh-route-products #page-all-products .product-list,
+body.mh-customer-portal.mh-route-products #page-all-products #product-listing,
+body.mh-customer-portal.mh-route-products #page-all-products .products-list,
+body.mh-customer-portal.mh-route-products #page-products .product-listing {
+    align-items: stretch;
+    gap: 18px;
+}
+
+body.mh-customer-portal.mh-route-products #page-all-products .product-item,
+body.mh-customer-portal.mh-route-products #page-all-products .product-card,
+body.mh-customer-portal.mh-route-products #page-all-products .product-list-item,
+body.mh-customer-portal.mh-route-products #page-all-products .item-card,
+body.mh-customer-portal.mh-route-products #page-all-products .product-item-card,
+body.mh-customer-portal.mh-route-products #page-products .product-item,
+body.mh-customer-portal.mh-route-products #page-products .product-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid rgba(91, 7, 11, .075) !important;
+    border-radius: 20px !important;
+    background: rgba(255, 253, 248, .96) !important;
+    box-shadow: 0 12px 30px rgba(57, 4, 7, .055) !important;
+    transition: transform .28s cubic-bezier(.2, .7, .2, 1), box-shadow .28s ease, border-color .28s ease;
+}
+
+body.mh-customer-portal.mh-route-products #page-all-products .product-item:hover,
+body.mh-customer-portal.mh-route-products #page-all-products .product-card:hover,
+body.mh-customer-portal.mh-route-products #page-all-products .product-list-item:hover,
+body.mh-customer-portal.mh-route-products #page-all-products .item-card:hover,
+body.mh-customer-portal.mh-route-products #page-all-products .product-item-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(183, 119, 54, .32) !important;
+    box-shadow: 0 20px 42px rgba(57, 4, 7, .105) !important;
+}
+
+body.mh-customer-portal.mh-route-products #page-all-products img,
+body.mh-customer-portal.mh-route-products #page-products img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Lists, detail pages, issues and addresses share the same card language. */
+body.mh-customer-portal .website-list .result > *,
+body.mh-customer-portal .website-list .list-row-container,
+body.mh-customer-portal .order-container,
+body.mh-customer-portal .order-item-table,
+body.mh-customer-portal .address-card,
+body.mh-customer-portal .web-form-wrapper,
+body.mh-customer-portal .web-form,
+body.mh-customer-portal .form-section,
+body.mh-customer-portal .card {
+    border-color: rgba(91, 7, 11, .075) !important;
+    border-radius: 19px !important;
+    background: rgba(255, 253, 248, .94) !important;
+    box-shadow: 0 12px 30px rgba(57, 4, 7, .05) !important;
+}
+
+body.mh-customer-portal .website-list .result > *,
+body.mh-customer-portal .website-list .list-row-container {
+    padding: 16px 18px !important;
+    margin-bottom: 12px !important;
+}
+
+body.mh-customer-portal .indicator-container,
+body.mh-customer-portal .transaction-subheading {
+    border: 1px solid rgba(91, 7, 11, .07) !important;
+    border-radius: 16px !important;
+    background: rgba(255, 255, 255, .80) !important;
+}
+
+body.mh-customer-portal .indicator-pill,
+body.mh-customer-portal .badge {
+    border-radius: 999px !important;
+    font-weight: 800;
+}
+
+body.mh-customer-portal input,
+body.mh-customer-portal select,
+body.mh-customer-portal textarea,
+body.mh-customer-portal .form-control {
+    border-radius: 12px !important;
+}
+
+body.mh-customer-portal .btn-primary,
+body.mh-customer-portal button[type="submit"],
+body.mh-customer-portal #pay-for-order {
+    background: linear-gradient(115deg, #5b070b, #8b1720) !important;
+    box-shadow: 0 9px 20px rgba(91, 7, 11, .16) !important;
+}
+
+/* Consistent reveal animation for the page content and dynamically loaded cards. */
+.mh-portal-reveal {
+    animation: mh-portal-content-enter .62s cubic-bezier(.2, .75, .25, 1) both;
+    animation-delay: var(--mh-portal-reveal-delay, 0ms);
+}
+
+.mh-portal-list-entry {
+    animation: mh-portal-content-enter .52s cubic-bezier(.2, .75, .25, 1) both;
+    animation-delay: calc(var(--mh-portal-row-index, 0) * 55ms);
+}
+
+.mh-portal-route-nav {
+    animation: mh-portal-content-enter .62s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.mh-portal-brand-mark {
+    transition: transform .28s ease, box-shadow .28s ease;
+}
+
+.mh-portal-brand:hover .mh-portal-brand-mark {
+    transform: translateY(-2px) rotate(-4deg);
+    box-shadow: 0 13px 25px rgba(91, 7, 11, .25) !important;
+}
+
+body.mh-customer-portal a,
+body.mh-customer-portal button,
+body.mh-customer-portal .btn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.mh-customer-portal :focus-visible {
+    outline: 3px solid rgba(183, 119, 54, .42);
+    outline-offset: 2px;
+}
+
+@keyframes mh-portal-content-enter {
+    from { opacity: 0; transform: translate3d(0, 14px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@media (max-width: 991px) {
+    .mh-portal-welcome {
+        width: min(100%, calc(100vw - 32px)) !important;
+        min-height: 185px !important;
+        padding: 27px 28px !important;
+    }
+
+    .mh-portal-welcome-copy {
+        width: 70% !important;
+        max-width: 70% !important;
+    }
+
+    .mh-portal-welcome-art {
+        right: 14px !important;
+        width: 27% !important;
+        height: 166px !important;
+        opacity: .78;
+    }
+}
+
+@media (max-width: 640px) {
+    body.mh-customer-portal .navbar .container,
+    body.mh-customer-portal .navbar .container-fluid,
+    body.mh-customer-portal .main-section > .container,
+    body.mh-customer-portal .main-section > .container-fluid {
+        width: calc(100% - 24px) !important;
+    }
+
+    .mh-portal-welcome {
+        width: calc(100vw - 24px) !important;
+        min-height: 176px !important;
+        margin: 16px auto 20px !important;
+        padding: 22px 20px !important;
+        border-radius: 21px !important;
+    }
+
+    .mh-portal-welcome-copy {
+        width: 78% !important;
+        max-width: 78% !important;
+        padding-right: 0;
+    }
+
+    .mh-portal-welcome h1 {
+        max-width: 100% !important;
+        font-size: clamp(25px, 7vw, 31px) !important;
+        letter-spacing: -1px !important;
+    }
+
+    .mh-portal-welcome p {
+        max-width: 100% !important;
+        font-size: 11px !important;
+        line-height: 1.55 !important;
+    }
+
+    .mh-portal-welcome-art {
+        right: -8px !important;
+        bottom: -4px !important;
+        width: 28% !important;
+        height: 122px !important;
+        opacity: .46;
+    }
+
+    body.mh-customer-portal .sidebar-column {
+        padding-right: 0 !important;
+        margin-bottom: 17px;
+    }
+
+    body.mh-customer-portal .page-header-wrapper {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.mh-customer-portal *,
+    body.mh-customer-portal *::before,
+    body.mh-customer-portal *::after,
+    .mh-portal-welcome,
+    .mh-portal-welcome-art img,
+    .mh-portal-sparkle,
+    .mh-portal-reveal {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =====================================================================
+   MALABAR HARVEST — LOGIN-MATCHED WHEAT LINE ART & LAYOUT FINISH
+   ===================================================================== */
+body.mh-customer-portal {
+    position: relative;
+    overflow-x: clip;
+    background:
+        radial-gradient(ellipse at 12% 8%, rgba(214, 173, 104, .18), transparent 30%),
+        radial-gradient(ellipse at 92% 15%, rgba(183, 119, 54, .10), transparent 28%),
+        linear-gradient(135deg, #fbf3e6 0%, #fffaf2 52%, #f8efdf 100%) !important;
+}
+
+body.mh-customer-portal .navbar,
+body.mh-customer-portal .main-section,
+body.mh-customer-portal #page-container,
+body.mh-customer-portal .web-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.mh-portal-botanical-backdrop {
+    position: fixed;
+    z-index: 0;
+    inset: 76px 0 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: .19;
+}
+.mh-portal-botanical-backdrop > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.mh-portal-botanical-backdrop g {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.mh-backdrop-draw,
+.mh-portal-draw-line {
+    stroke-dasharray: 1150;
+    stroke-dashoffset: 1150;
+    animation: mh-botanical-draw 5.8s cubic-bezier(.35, .05, .2, 1) forwards;
+}
+.mh-backdrop-draw.delay-one,
+.mh-portal-draw-line.delay-one { animation-delay: .7s; }
+.mh-backdrop-draw.delay-two,
+.mh-portal-draw-line.delay-two { animation-delay: 1.25s; }
+.mh-backdrop-spark {
+    position: absolute;
+    color: #b77a39;
+    opacity: .55;
+    animation: mh-botanical-twinkle 4.4s ease-in-out infinite;
+}
+.mh-backdrop-spark.spark-a { top: 18%; left: 23%; font-size: 18px; }
+.mh-backdrop-spark.spark-b { top: 35%; right: 21%; font-size: 22px; animation-delay: 1.2s; }
+.mh-backdrop-spark.spark-c { bottom: 18%; left: 63%; font-size: 15px; animation-delay: 2.1s; }
+
+/* Full-width login-inspired banner: two-line typography and reserved art zone. */
+.mh-portal-welcome.mh-portal-welcome-final {
+    position: relative !important;
+    left: 50%;
+    translate: -50% 0;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: min(1170px, calc(100vw - 48px)) !important;
+    max-width: 1170px !important;
+    min-height: 236px !important;
+    margin: 30px 0 25px !important;
+    padding: 36px clamp(30px, 4.6vw, 58px) !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    border: 1px solid rgba(183, 122, 57, .20) !important;
+    border-radius: 28px !important;
+    background:
+        radial-gradient(ellipse at 82% 30%, rgba(214, 173, 104, .22), transparent 29%),
+        linear-gradient(110deg, rgba(255, 246, 230, .97) 0%, rgba(255, 251, 244, .96) 52%, rgba(248, 235, 215, .96) 100%) !important;
+    box-shadow: 0 22px 58px rgba(67, 30, 15, .075) !important;
+    animation: mh-portal-hero-arrive .8s cubic-bezier(.2, .7, .25, 1) both;
+    scroll-margin-top: 92px;
+}
+.mh-portal-wheat-overlay {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: .53;
+}
+.mh-portal-botanical-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.mh-portal-wheat-stalk {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: mh-wheat-sway 8s ease-in-out infinite;
+}
+.mh-portal-wheat-stalk.stalk-right {
+    animation-duration: 9.2s;
+    animation-delay: -2.4s;
+}
+.mh-portal-wheat-stalk.stalk-left { animation-delay: -1.1s; }
+.mh-portal-flow-lines { opacity: .60; }
+.mh-portal-art-stars {
+    animation: mh-botanical-twinkle 4.2s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+.mh-portal-welcome-copy {
+    position: relative !important;
+    z-index: 3 !important;
+    width: min(62%, 650px) !important;
+    max-width: 650px !important;
+    padding-right: 10px !important;
+}
+.mh-portal-welcome h1 {
+    max-width: 620px !important;
+    margin: 0 !important;
+    color: #74111b !important;
+    font-size: clamp(32px, 3.25vw, 48px) !important;
+    font-weight: 900 !important;
+    letter-spacing: -1.75px !important;
+    line-height: 1.08 !important;
+    text-wrap: balance;
+}
+.mh-portal-welcome h1 em {
+    display: inline-block;
+    color: #b77736 !important;
+    font-style: normal;
+}
+.mh-portal-welcome p {
+    max-width: 510px !important;
+    margin: 14px 0 0 !important;
+    color: #79685d !important;
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+.mh-portal-welcome-art {
+    position: absolute !important;
+    z-index: 2 !important;
+    right: 34px !important;
+    bottom: -8px !important;
+    display: grid !important;
+    width: min(31%, 310px) !important;
+    height: 218px !important;
+    place-items: center !important;
+    pointer-events: none;
+}
+.mh-portal-welcome-art img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center bottom !important;
+    filter: drop-shadow(0 16px 22px rgba(75, 31, 13, .14));
+    animation: mh-portal-food-float 6.2s ease-in-out infinite;
+}
+
+/* One secondary navigation bar keeps every customer section reachable. */
+.mh-portal-global-nav {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    width: min(1170px, calc(100vw - 48px));
+    margin: 0 auto 28px;
+    padding: 10px 13px;
+    border: 1px solid rgba(116, 17, 27, .075);
+    border-radius: 18px;
+    background: rgba(255, 253, 248, .76);
+    box-shadow: 0 9px 26px rgba(67, 30, 15, .045);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    animation: mh-portal-hero-arrive .65s .08s both;
+}
+.mh-portal-global-nav a {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 7px 11px !important;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: #71594b !important;
+    font-size: 11px;
+    font-weight: 750;
+    line-height: 1.15;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: transform .22s ease, color .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.mh-portal-global-nav a:hover,
+.mh-portal-global-nav a.is-active {
+    color: #74111b !important;
+    border-color: rgba(116, 17, 27, .10);
+    background: linear-gradient(110deg, rgba(116, 17, 27, .085), rgba(214, 173, 104, .15));
+    box-shadow: 0 5px 14px rgba(91, 7, 11, .06);
+    transform: translateY(-2px);
+}
+.mh-portal-global-icon {
+    display: inline-grid;
+    width: 23px;
+    height: 23px;
+    flex: 0 0 23px;
+    place-items: center;
+    border-radius: 8px;
+    color: #74111b;
+    background: rgba(183, 119, 54, .13);
+}
+.mh-portal-global-icon svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.65;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Use the horizontal portal bar instead of incomplete legacy rails on issue/project routes. */
+body.mh-portal-hide-incomplete-sidebar .sidebar-column {
+    display: none !important;
+}
+body.mh-portal-hide-incomplete-sidebar .main-column {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+body.mh-portal-hide-incomplete-sidebar .page_content,
+body.mh-portal-hide-incomplete-sidebar .web-form-wrapper,
+body.mh-portal-hide-incomplete-sidebar .web-form {
+    max-width: 100% !important;
+}
+
+/* Align the Webshop product catalogue with the common portal content width. */
+body.mh-customer-portal.mh-route-products #page-all-products,
+body.mh-customer-portal.mh-route-products #page-products {
+    width: min(1170px, calc(100vw - 48px)) !important;
+    max-width: 1170px !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+}
+body.mh-customer-portal.mh-route-products #page-all-products .page_content,
+body.mh-customer-portal.mh-route-products #page-products .page_content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+}
+body.mh-customer-portal.mh-route-products .product-listing,
+body.mh-customer-portal.mh-route-products .product-list,
+body.mh-customer-portal.mh-route-products .products-list {
+    align-items: stretch;
+}
+
+@keyframes mh-botanical-draw {
+    to { stroke-dashoffset: 0; }
+}
+@keyframes mh-wheat-sway {
+    0%, 100% { transform: rotate(-1.2deg); }
+    50% { transform: rotate(1.5deg); }
+}
+@keyframes mh-botanical-twinkle {
+    0%, 100% { opacity: .35; transform: scale(.88); }
+    50% { opacity: .92; transform: scale(1.13); }
+}
+@keyframes mh-portal-food-float {
+    0%, 100% { transform: translateY(0) rotate(-.7deg); }
+    50% { transform: translateY(-7px) rotate(.7deg); }
+}
+@keyframes mh-portal-hero-arrive {
+    from { opacity: 0; transform: translateY(13px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1050px) {
+    .mh-portal-global-nav { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; }
+}
+@media (max-width: 760px) {
+    .mh-portal-welcome.mh-portal-welcome-final {
+        width: calc(100vw - 28px) !important;
+        min-height: 210px !important;
+        padding: 26px 22px !important;
+        margin-top: 18px !important;
+        border-radius: 22px !important;
+    }
+    .mh-portal-welcome-copy { width: 72% !important; max-width: 72% !important; }
+    .mh-portal-welcome h1 { font-size: clamp(26px, 6vw, 35px) !important; letter-spacing: -1.1px !important; }
+    .mh-portal-welcome p { max-width: 100% !important; font-size: 12px !important; }
+    .mh-portal-welcome-art { right: 4px !important; bottom: -3px !important; width: 29% !important; height: 145px !important; opacity: .83; }
+    .mh-portal-global-nav { width: calc(100vw - 28px); justify-content: flex-start; margin-bottom: 20px; padding: 8px; }
+    .mh-portal-global-nav a { padding: 7px 9px !important; }
+    .mh-portal-botanical-backdrop { opacity: .11; }
+}
+@media (max-width: 480px) {
+    .mh-portal-welcome.mh-portal-welcome-final { min-height: 188px !important; padding: 21px 18px !important; }
+    .mh-portal-welcome-copy { width: 78% !important; max-width: 78% !important; }
+    .mh-portal-welcome h1 { font-size: 25px !important; }
+    .mh-portal-welcome-art { width: 25% !important; height: 112px !important; opacity: .62; right: 0 !important; }
+    .mh-portal-eyebrow { font-size: 8px !important; letter-spacing: 1.2px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .mh-portal-botanical-backdrop *,
+    .mh-portal-wheat-overlay *,
+    .mh-portal-global-nav,
+    .mh-portal-welcome-art img {
+        animation: none !important;
+        transition: none !important;
+    }
+}

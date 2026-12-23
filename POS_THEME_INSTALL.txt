@@ -1,0 +1,46 @@
+MALABAR HARVEST — ERPNext DESK POS THEME UPDATE
+
+What this patch adds
+- A compact login-inspired Malabar Harvest welcome banner on the ERPNext Desk POS.
+- Cream / burgundy / warm-gold surfaces, botanical line artwork, floating pack illustration,
+  gentle tile entrance and hover animations.
+- Premium item cards and checkout/cart styling, scoped only to the Point of Sale page.
+- Branded fallback item photos for FG-BUTTER-BISCUIT and FG-MILK-BREAD when the Item record
+  does not provide an image. Existing ERPNext Item.image photos take precedence.
+- Does not modify pricing, stock, POS Invoice, payment, checkout or customer-selection logic.
+
+INSTALL
+1. Copy this ZIP to ~/Downloads on the Bench machine.
+2. Terminal:
+
+   cd ~/food-manufacturing-bench
+
+3. Back up the hooks file:
+
+   cp apps/malabar_food_manufacturing/malabar_food_manufacturing/hooks.py ~/hooks.py.before_pos_theme
+
+4. Extract:
+
+   unzip -o ~/Downloads/malabar_food_pos_theme.zip
+
+5. Add the app assets to the Desk hooks (the script preserves existing app_include lists):
+
+   python apps/malabar_food_manufacturing/install_pos_theme.py
+
+6. Build and clear cache:
+
+   bench build --app malabar_food_manufacturing
+   bench --site food.malabarharvest.local clear-cache
+
+7. Restart bench start, then open /desk/selling/point-of-sale and press Ctrl+Shift+R.
+
+IMPORTANT IMAGE NOTE
+The POS theme uses the generated branded product photos only as front-end fallbacks for the
+first two demo products. For other items, set the Item master Image field to a real product
+photo (Item > item > Image) and ERPNext POS will show the photo from Item.image.
+If POS Profile has Hide Images enabled, disable it to use ERPNext's native item-image layout.
+
+ROLLBACK
+- Restore hooks: cp ~/hooks.py.before_pos_theme apps/malabar_food_manufacturing/malabar_food_manufacturing/hooks.py
+- Remove the two POS files from public/js and public/css and the two POS image assets from public/images.
+- Rebuild and clear cache.

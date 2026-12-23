@@ -1,0 +1,928 @@
+
+/* ==========================================
+   MALABAR HARVEST - CUSTOMER AUTHENTICATION
+   Login / Signup / Forgot Password
+   ========================================== */
+
+:root {
+    --mh-burgundy: #5b070b;
+    --mh-burgundy-dark: #390407;
+    --mh-gold: #d6ad68;
+    --mh-cream: #fbf6ed;
+    --mh-text: #30221d;
+}
+
+/* Background only on the Frappe login page */
+body:has(.for-login),
+body:has(.for-signup) {
+    background: var(--mh-cream) !important;
+}
+
+/* Main authentication sections */
+body:has(.for-login) section.for-login:not(.hide),
+body:has(.for-login) section.for-signup:not(.hide),
+body:has(.for-login) section.for-forgot:not(.hide),
+body:has(.for-login) section.for-login-with-email-link:not(.hide),
+body:has(.for-login) section.for-email-login:not(.hide) {
+    min-height: 100vh;
+    width: 100%;
+    margin: 0 auto;
+    padding: 55px clamp(22px, 7vw, 100px);
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(214, 173, 104, 0.20),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 45% 85%,
+            rgba(91, 7, 11, 0.09),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #f8eedc, #fffaf2);
+}
+
+/* Animated decorative background */
+body:has(.for-login) section.for-login:not(.hide)::before,
+body:has(.for-login) section.for-signup:not(.hide)::before,
+body:has(.for-login) section.for-forgot:not(.hide)::before,
+body:has(.for-login) section.for-login-with-email-link:not(.hide)::before {
+    content: "MALABAR\A HARVEST";
+    white-space: pre;
+
+    position: absolute;
+    left: 7%;
+    top: 39%;
+    transform: translateY(-50%);
+
+    width: 48%;
+    color: var(--mh-burgundy);
+
+    font-size: clamp(48px, 6vw, 86px);
+    font-weight: 900;
+    letter-spacing: -5px;
+    line-height: 0.95;
+
+    text-shadow: 0 12px 35px rgba(91, 7, 11, 0.08);
+    animation: mh-brand-enter 1s ease both;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Brand tagline */
+body:has(.for-login) section.for-login:not(.hide)::after,
+body:has(.for-login) section.for-signup:not(.hide)::after,
+body:has(.for-login) section.for-forgot:not(.hide)::after,
+body:has(.for-login) section.for-login-with-email-link:not(.hide)::after {
+    content: "Fresh goodness, made with care. Bring the taste of Malabar to your home.";
+
+    position: absolute;
+    left: 7.5%;
+    top: 55%;
+    width: 38%;
+
+    color: #77645a;
+    font-size: clamp(16px, 1.5vw, 22px);
+    line-height: 1.7;
+
+    animation: mh-brand-enter 1.2s ease both;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Login card */
+body:has(.for-login) .login-content.page-card {
+    width: min(100%, 450px);
+    max-width: 450px;
+    margin: 0 0 0 auto;
+    padding: clamp(28px, 4vw, 46px);
+
+    position: relative;
+    z-index: 2;
+
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(91, 7, 11, 0.08);
+    border-radius: 25px;
+
+    box-shadow:
+        0 25px 70px rgba(57, 4, 7, 0.11),
+        0 4px 15px rgba(57, 4, 7, 0.04);
+
+    backdrop-filter: blur(16px);
+
+    animation: mh-card-enter 0.8s ease both;
+}
+
+/* Logo */
+body:has(.for-login) .login-content .app-logo {
+    display: none !important;
+    max-width: 190px;
+    max-height: 55px;
+    width: auto;
+    object-fit: contain;
+    object-position: left center;
+}
+
+/* Heading */
+body:has(.for-login) .login-content .page-card-head h4 {
+    color: var(--mh-burgundy) !important;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+body:has(.for-login) .login-content .page-card-subtitle {
+    color: #8a7770 !important;
+    font-size: 14px;
+}
+
+/* Form labels */
+body:has(.for-login) .login-content label {
+    color: var(--mh-text) !important;
+    font-weight: 600;
+}
+
+/* Input fields */
+body:has(.for-login) .login-content .form-control {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px 15px;
+
+    color: var(--mh-text) !important;
+    background: #fffdfa !important;
+
+    border: 1px solid #e9ded1 !important;
+    border-radius: 12px !important;
+
+    box-shadow: none !important;
+    transition: all 0.25s ease;
+}
+
+body:has(.for-login) .login-content .form-control:focus {
+    border-color: var(--mh-burgundy) !important;
+    box-shadow: 0 0 0 4px rgba(91, 7, 11, 0.08) !important;
+    transform: translateY(-1px);
+}
+
+body:has(.for-login) .login-content .email-field,
+body:has(.for-login) .login-content .password-field {
+    width: 100%;
+}
+
+/* Main buttons */
+body:has(.for-login) .login-content .es-button[data-variant="solid"] {
+    min-height: 51px;
+    border-radius: 12px !important;
+
+    background: linear-gradient(
+        115deg,
+        var(--mh-burgundy),
+        #81141a
+    ) !important;
+
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 15px;
+
+    border: none !important;
+    box-shadow: 0 8px 18px rgba(91, 7, 11, 0.18);
+
+    transition: all 0.25s ease;
+}
+
+body:has(.for-login) .login-content .es-button[data-variant="solid"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(91, 7, 11, 0.25);
+}
+
+/* Links */
+body:has(.for-login) .login-content a {
+    color: var(--mh-burgundy) !important;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+body:has(.for-login) .login-content a:hover {
+    color: #a12b32 !important;
+}
+
+/* Sign up and password links */
+body:has(.for-login) .login-content .sign-up-message {
+    color: #88766b !important;
+}
+
+/* Entrance animations */
+@keyframes mh-card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes mh-brand-enter {
+    from {
+        opacity: 0;
+        transform: translateY(calc(-50% + 20px));
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-50%);
+    }
+}
+
+/* Mobile responsive layout */
+@media (max-width: 768px) {
+    body:has(.for-login) section.for-login:not(.hide),
+    body:has(.for-login) section.for-signup:not(.hide),
+    body:has(.for-login) section.for-forgot:not(.hide),
+    body:has(.for-login) section.for-login-with-email-link:not(.hide),
+    body:has(.for-login) section.for-email-login:not(.hide) {
+        justify-content: center;
+        padding: 25px 16px;
+    }
+
+    body:has(.for-login) section.for-login:not(.hide)::before,
+    body:has(.for-login) section.for-signup:not(.hide)::before,
+    body:has(.for-login) section.for-forgot:not(.hide)::before,
+    body:has(.for-login) section.for-login-with-email-link:not(.hide)::before,
+    body:has(.for-login) section.for-login:not(.hide)::after,
+    body:has(.for-login) section.for-signup:not(.hide)::after,
+    body:has(.for-login) section.for-forgot:not(.hide)::after,
+    body:has(.for-login) section.for-login-with-email-link:not(.hide)::after {
+        display: none;
+    }
+
+    body:has(.for-login) .login-content.page-card {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
+    }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    body:has(.for-login) .login-content.page-card,
+    body:has(.for-login) section::before,
+    body:has(.for-login) section::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   MALABAR HARVEST - PREMIUM VISUAL UPGRADE
+   ========================================== */
+
+/* Product photography in the hero area */
+body:has(.for-login) section.for-login:not(.hide),
+body:has(.for-login) section.for-signup:not(.hide),
+body:has(.for-login) section.for-forgot:not(.hide),
+body:has(.for-login) section.for-login-with-email-link:not(.hide) {
+    background-image:
+        radial-gradient(circle at 18% 20%, rgba(214,173,104,.25), transparent 30%),
+        linear-gradient(120deg, #f8eedc, #fffaf2),
+        url("/files/Malabar%20Harvest%20Butter%20Biscuits%20Package_small.png"),
+        url("/files/Malabar%20Harvest%20Milk%20Bread%20Package_small.png");
+
+    background-repeat: no-repeat;
+
+    background-size:
+        auto,
+        auto,
+        clamp(135px, 17vw, 215px) auto,
+        clamp(120px, 15vw, 185px) auto;
+
+    background-position:
+        center,
+        center,
+        8% 94%,
+        27% 95%;
+}
+
+/* Premium brand emblem replacing the ERPNext logo */
+body:has(.for-login) .login-content.page-card::before {
+    content: "MH";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 5px;
+
+    border-radius: 17px;
+    background: linear-gradient(135deg, #5b070b, #941a22);
+    color: #f5d99d;
+
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1px;
+
+    box-shadow: 0 9px 22px rgba(91,7,11,.22);
+}
+
+/* More premium login card */
+body:has(.for-login) .login-content.page-card {
+    border: 1px solid rgba(214,173,104,.35);
+    box-shadow:
+        0 30px 80px rgba(57,4,7,.14),
+        0 8px 22px rgba(57,4,7,.06);
+
+    animation: mh-card-enter .85s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Brand heading */
+body:has(.for-login) section.for-login:not(.hide)::before,
+body:has(.for-login) section.for-signup:not(.hide)::before,
+body:has(.for-login) section.for-forgot:not(.hide)::before,
+body:has(.for-login) section.for-login-with-email-link:not(.hide)::before {
+    font-size: clamp(52px, 6.2vw, 90px);
+    letter-spacing: -5px;
+    line-height: .93;
+    text-shadow: 0 8px 30px rgba(91,7,11,.09);
+}
+
+/* Decorative freshness label */
+body:has(.for-login) .login-content.page-card::after {
+    content: "FRESHLY MADE  •  MALABAR FLAVOUR";
+    position: fixed;
+    left: calc(-1 * min(48vw, 720px));
+    bottom: -105px;
+
+    color: #8b6c45;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+/* Smooth input and button interactions */
+body:has(.for-login) .login-content .form-control {
+    transition:
+        border-color .25s ease,
+        box-shadow .25s ease,
+        transform .25s ease;
+}
+
+body:has(.for-login) .login-content .es-button {
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background .25s ease;
+}
+
+/* Product presentation on smaller screens */
+@media (max-width: 768px) {
+    body:has(.for-login) section.for-login:not(.hide),
+    body:has(.for-login) section.for-signup:not(.hide),
+    body:has(.for-login) section.for-forgot:not(.hide),
+    body:has(.for-login) section.for-login-with-email-link:not(.hide) {
+        background-image:
+            radial-gradient(circle at 50% 0%, rgba(214,173,104,.2), transparent 45%),
+            linear-gradient(120deg, #f8eedc, #fffaf2);
+    }
+
+    body:has(.for-login) .login-content.page-card::after {
+        display: none;
+    }
+}
+
+
+/* ===== FIX PREMIUM HERO PRODUCT IMAGES ===== */
+
+body:has(.for-login) section.for-login:not(.hide),
+body:has(.for-login) section.for-signup:not(.hide),
+body:has(.for-login) section.for-forgot:not(.hide),
+body:has(.for-login) section.for-login-with-email-link:not(.hide) {
+
+    background-color: #fbf6ed !important;
+
+    /* Images first, transparent decoration last */
+    background-image:
+        url("/files/Malabar%20Harvest%20Butter%20Biscuits%20Package_small.png"),
+        url("/files/Malabar%20Harvest%20Milk%20Bread%20Package_small.png"),
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(214,173,104,.18),
+            transparent 45%
+        ) !important;
+
+    background-repeat: no-repeat, no-repeat, no-repeat;
+
+    background-size:
+        clamp(170px, 19vw, 245px) auto,
+        clamp(150px, 17vw, 215px) auto,
+        cover;
+
+    background-position:
+        5% 94%,
+        28% 94%,
+        center;
+}
+
+/* Remove incorrectly positioned decorative text */
+body:has(.for-login) .login-content.page-card::after {
+    display: none !important;
+}
+
+/* Give the login card more depth */
+body:has(.for-login) .login-content.page-card {
+    border-radius: 28px;
+    box-shadow:
+        0 30px 80px rgba(57,4,7,.15),
+        0 8px 25px rgba(57,4,7,.07);
+}
+
+/* Better product presentation on mobile */
+@media (max-width: 768px) {
+    body:has(.for-login) section.for-login:not(.hide),
+    body:has(.for-login) section.for-signup:not(.hide),
+    body:has(.for-login) section.for-forgot:not(.hide),
+    body:has(.for-login) section.for-login-with-email-link:not(.hide) {
+        background-image:
+            radial-gradient(
+                circle at 50% 0%,
+                rgba(214,173,104,.2),
+                transparent 45%
+            ) !important;
+    }
+}
+
+
+/* Remove misplaced product images from authentication screens */
+body:has(.for-login) section.for-login:not(.hide),
+body:has(.for-login) section.for-signup:not(.hide),
+body:has(.for-login) section.for-forgot:not(.hide),
+body:has(.for-login) section.for-login-with-email-link:not(.hide) {
+    background-image:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(214, 173, 104, 0.24),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 40% 85%,
+            rgba(91, 7, 11, 0.07),
+            transparent 38%
+        ),
+        linear-gradient(120deg, #f8eedc, #fffaf2) !important;
+
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+
+/* ==========================================
+   MALABAR HARVEST - ANIMATED AUTH EXPERIENCE
+   ========================================== */
+
+body:has(.for-login) {
+    background: #fbf6ed !important;
+    overflow-x: hidden;
+}
+
+/* Full-width authentication canvas */
+body:has(.for-login) section.for-login,
+body:has(.for-login) section.for-signup,
+body:has(.for-login) section.for-forgot,
+body:has(.for-login) section.for-login-with-email-link,
+body:has(.for-login) section.for-email-login {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 100vh !important;
+    margin-left: calc(50% - 50vw) !important;
+    padding: 45px 6vw !important;
+    overflow: hidden !important;
+    isolation: isolate;
+
+    background:
+        radial-gradient(ellipse at 15% 25%, #f3dfba 0%, transparent 38%),
+        radial-gradient(ellipse at 48% 85%, #f5e9d5 0%, transparent 40%),
+        linear-gradient(120deg, #fbf2e4, #fffaf2) !important;
+}
+
+/* Remove the old text-based pseudo hero */
+body:has(.for-login) section.for-login::before,
+body:has(.for-login) section.for-login::after,
+body:has(.for-login) section.for-signup::before,
+body:has(.for-login) section.for-signup::after,
+body:has(.for-login) section.for-forgot::before,
+body:has(.for-login) section.for-forgot::after,
+body:has(.for-login) section.for-login-with-email-link::before,
+body:has(.for-login) section.for-login-with-email-link::after {
+    content: none !important;
+}
+
+/* Hero content */
+.mh-auth-hero {
+    position: absolute;
+    left: 7%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(49%, 700px);
+    z-index: 2;
+    pointer-events: none;
+    animation: mh-hero-enter 1s ease both;
+}
+
+.mh-hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    color: #85602e;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+}
+
+.mh-hero-kicker span {
+    width: 29px;
+    height: 3px;
+    border-radius: 5px;
+    background: #8a171c;
+}
+
+.mh-hero-copy h1 {
+    margin: 0;
+    color: #5b070b;
+    font-size: clamp(48px, 5.4vw, 76px);
+    line-height: .99;
+    font-weight: 900;
+    letter-spacing: -3.5px;
+}
+
+.mh-hero-copy h1 em {
+    color: #a36a35;
+    font-style: normal;
+}
+
+.mh-hero-copy > p {
+    max-width: 440px;
+    margin: 22px 0 18px;
+    color: #78675b;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.mh-hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.mh-hero-points span {
+    padding: 9px 14px;
+    border: 1px solid rgba(91,7,11,.10);
+    border-radius: 30px;
+    background: rgba(255,255,255,.55);
+    color: #765333;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Product showcase */
+.mh-product-stage {
+    position: relative;
+    width: min(100%, 520px);
+    height: 205px;
+    margin-top: 25px;
+}
+
+.mh-product-card {
+    position: absolute;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 235px;
+    min-height: 130px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 19px;
+    background: rgba(255,255,255,.82);
+    box-shadow: 0 18px 45px rgba(74,35,17,.12);
+    backdrop-filter: blur(12px);
+}
+
+.mh-biscuit-card {
+    left: 5px;
+    transform: rotate(-4deg);
+    animation: mh-float-biscuit 5s ease-in-out infinite;
+}
+
+.mh-bread-card {
+    left: 245px;
+    top: 35px;
+    transform: rotate(4deg);
+    animation: mh-float-bread 5.8s ease-in-out infinite;
+}
+
+.mh-product-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #faf1e4;
+}
+
+.mh-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mh-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mh-product-info strong {
+    color: #5b070b;
+    font-size: 13px;
+}
+
+.mh-product-info span {
+    color: #99703e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.mh-fresh-badge {
+    position: absolute;
+    left: 160px;
+    bottom: 0;
+    padding: 10px 17px;
+    border-radius: 30px;
+    background: #5b070b;
+    color: #fff7e9;
+    font-size: 11px;
+    font-weight: 700;
+    box-shadow: 0 9px 25px rgba(91,7,11,.2);
+    animation: mh-badge-pulse 3s ease-in-out infinite;
+}
+
+.mh-fresh-badge span {
+    color: #e9c486;
+    margin-right: 5px;
+}
+
+/* Login card */
+body:has(.for-login) .login-content.page-card {
+    position: absolute !important;
+    top: 50%;
+    right: 7%;
+    transform: translateY(-50%);
+    width: min(430px, 38vw);
+    max-width: 430px;
+    margin: 0 !important;
+    padding: 38px !important;
+    z-index: 4;
+
+    border: 1px solid rgba(214,173,104,.32);
+    border-radius: 26px;
+    background: rgba(255,255,255,.96);
+    box-shadow: 0 25px 75px rgba(57,4,7,.13);
+
+    animation: mh-card-enter .85s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Brand emblem */
+body:has(.for-login) .login-content.page-card::before {
+    width: 56px;
+    height: 56px;
+    border-radius: 17px;
+    animation: mh-logo-glow 3s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes mh-hero-enter {
+    from { opacity: 0; transform: translate(-18px, -48%); }
+    to   { opacity: 1; transform: translate(0, -50%); }
+}
+
+@keyframes mh-card-enter {
+    from { opacity: 0; translate: 25px 0; }
+    to   { opacity: 1; translate: 0 0; }
+}
+
+@keyframes mh-float-biscuit {
+    0%, 100% { translate: 0 0; rotate: -4deg; }
+    50%      { translate: 0 -12px; rotate: -1deg; }
+}
+
+@keyframes mh-float-bread {
+    0%, 100% { translate: 0 0; rotate: 4deg; }
+    50%      { translate: 0 -15px; rotate: 1deg; }
+}
+
+@keyframes mh-badge-pulse {
+    0%, 100% { box-shadow: 0 9px 25px rgba(91,7,11,.18); }
+    50%      { box-shadow: 0 12px 32px rgba(91,7,11,.32); }
+}
+
+@keyframes mh-logo-glow {
+    0%, 100% { box-shadow: 0 8px 20px rgba(91,7,11,.18); }
+    50%      { box-shadow: 0 8px 28px rgba(160,83,33,.38); }
+}
+
+/* Tablet and mobile */
+@media (max-width: 900px) {
+    body:has(.for-login) section.for-login,
+    body:has(.for-login) section.for-signup,
+    body:has(.for-login) section.for-forgot,
+    body:has(.for-login) section.for-login-with-email-link {
+        padding: 35px 18px !important;
+    }
+
+    .mh-auth-hero {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto 25px;
+        transform: none;
+    }
+
+    .mh-hero-copy h1 {
+        font-size: clamp(38px, 8vw, 58px);
+    }
+
+    .mh-product-stage {
+        transform: scale(.88);
+        transform-origin: left top;
+        margin-bottom: -20px;
+    }
+
+    body:has(.for-login) .login-content.page-card {
+        position: relative !important;
+        top: auto;
+        right: auto;
+        transform: none;
+        width: 100%;
+        max-width: 450px;
+        margin: 0 auto !important;
+    }
+}
+
+@media (max-width: 520px) {
+    .mh-product-stage {
+        transform: scale(.68);
+        height: 155px;
+        margin-bottom: -35px;
+    }
+
+    body:has(.for-login) .login-content.page-card {
+        padding: 26px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mh-auth-hero,
+    .mh-product-card,
+    .mh-fresh-badge,
+    .login-content.page-card::before {
+        animation: none !important;
+    }
+}
+
+
+/* ===== SINGLE AI-ILLUSTRATED FOOD HERO ===== */
+
+.mh-auth-hero {
+    width: min(49%, 700px);
+}
+
+.mh-food-art-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.mh-food-art-wrap::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 80%;
+    left: 12%;
+    top: 10%;
+    border-radius: 50%;
+    background: rgba(220, 166, 85, .17);
+    filter: blur(45px);
+    z-index: -1;
+}
+
+.mh-food-art {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: 220px;
+    object-fit: contain;
+    filter: drop-shadow(0 17px 20px rgba(91, 7, 11, .13));
+    animation: mh-food-float 5s ease-in-out infinite;
+}
+
+.mh-art-caption {
+    display: inline-block;
+    margin-top: 3px;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: #5b070b;
+    color: #fff4df;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .6px;
+    box-shadow: 0 8px 20px rgba(91, 7, 11, .15);
+}
+
+@keyframes mh-food-float {
+    0%, 100% {
+        transform: translateY(0) rotate(-1deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(1deg);
+    }
+}
+
+@media (max-width: 900px) {
+    .mh-food-art {
+        height: 165px;
+    }
+
+    .mh-food-art-wrap {
+        margin-top: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mh-food-art {
+        animation: none !important;
+    }
+}
+
+
+/* FINAL FOOD HERO SIZE AND PRESENTATION */
+
+.mh-food-art-wrap {
+    width: min(100%, 440px) !important;
+    max-width: 440px !important;
+    margin-top: 12px !important;
+    margin-left: 0 !important;
+    text-align: center;
+}
+
+.mh-food-art {
+    display: block;
+    width: min(100%, 390px) !important;
+    max-width: 390px !important;
+    height: auto !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    margin: 0 auto;
+
+    filter: drop-shadow(0 24px 28px rgba(91, 7, 11, .18));
+    animation: mh-food-float 5s ease-in-out infinite;
+}
+
+.mh-food-art-wrap::before {
+    width: 85%;
+    height: 75%;
+    background: rgba(220, 166, 85, .22);
+    filter: blur(55px);
+}
+
+.mh-art-caption {
+    margin-top: 0;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 900px) {
+    .mh-food-art {
+        width: min(100%, 280px) !important;
+        height: auto !important;
+    }
+}
+

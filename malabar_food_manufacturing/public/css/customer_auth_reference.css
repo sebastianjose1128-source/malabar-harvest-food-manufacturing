@@ -1,0 +1,1660 @@
+/* ==============================================================
+   MALABAR HARVEST FOODS — CUSTOMER AUTHENTICATION
+   Presentation only. Frappe owns all login/signup/reset behaviour.
+   ============================================================== */
+
+:root {
+    --mh-wine: #74111b;
+    --mh-wine-deep: #4b0910;
+    --mh-gold: #b77736;
+    --mh-gold-soft: #e8c58d;
+    --mh-cream: #fff7eb;
+    --mh-ink: #382a25;
+    --mh-muted: #82736a;
+}
+
+body:has(section.for-login) {
+    background: var(--mh-cream) !important;
+    overflow-x: hidden;
+}
+
+/* Keep Frappe's own display:none / display:block routing intact. */
+body:has(section.for-login) section.for-login,
+body:has(section.for-login) section.for-signup,
+body:has(section.for-login) section.for-forgot,
+body:has(section.for-login) section.for-login-with-email-link,
+body:has(section.for-login) section.for-email-login {
+    position: relative !important;
+    width: 100vw !important;
+    max-width: none !important;
+    min-height: 100vh !important;
+    margin-left: calc(50% - 50vw) !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 9% 18%, rgba(235, 206, 158, .48), transparent 36%),
+        radial-gradient(ellipse at 52% 88%, rgba(246, 226, 196, .58), transparent 36%),
+        linear-gradient(112deg, #fff4e2 0%, #fffaf2 54%, #fbf0df 100%) !important;
+}
+
+/* Avoid any of the previous experimental pseudo-element branding. */
+body:has(section.for-login) section.for-login::before,
+body:has(section.for-login) section.for-login::after,
+body:has(section.for-login) section.for-signup::before,
+body:has(section.for-login) section.for-signup::after,
+body:has(section.for-login) section.for-forgot::before,
+body:has(section.for-login) section.for-forgot::after,
+body:has(section.for-login) section.for-login-with-email-link::before,
+body:has(section.for-login) section.for-login-with-email-link::after,
+body:has(section.for-login) section.for-email-login::before,
+body:has(section.for-login) section.for-email-login::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Left story column */
+.mh-auth-hero {
+    position: absolute !important;
+    left: clamp(34px, 6.2vw, 108px) !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: min(49vw, 690px) !important;
+    height: min(88vh, 810px) !important;
+    min-height: 610px;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: flex-start !important;
+    z-index: 1 !important;
+    pointer-events: none;
+    animation: mh-hero-reveal .85s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.mh-brand-lockup {
+    display: grid;
+    grid-template-columns: 42px auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 11px;
+    margin-bottom: clamp(28px, 4.2vh, 48px);
+}
+
+.mh-brand-mark {
+    grid-row: 1 / 3;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #891c26, #5b0b13);
+    box-shadow: 0 8px 18px rgba(91, 11, 19, .16);
+}
+
+.mh-brand-mark svg {
+    width: 29px;
+    height: 29px;
+    fill: none;
+    stroke: #f5dcae;
+    stroke-width: 2.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mh-brand-name {
+    color: var(--mh-wine);
+    font-size: 16px;
+    line-height: 1.1;
+    font-weight: 900;
+    letter-spacing: 1.7px;
+}
+
+.mh-brand-sub {
+    color: #9a6b3e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 3.2px;
+}
+
+.mh-hero-copy {
+    width: 100%;
+    max-width: 590px;
+}
+
+.mh-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    color: #8b6339;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.1px;
+}
+
+.mh-eyebrow span {
+    width: 27px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--mh-wine);
+}
+
+.mh-hero-copy h1 {
+    margin: 0;
+    color: var(--mh-wine);
+    font-size: clamp(45px, 5.05vw, 72px);
+    line-height: .99;
+    letter-spacing: -3.2px;
+    font-weight: 900;
+}
+
+.mh-hero-copy h1 em {
+    color: var(--mh-gold);
+    font-style: normal;
+}
+
+.mh-hero-copy > p {
+    max-width: 450px;
+    margin: 19px 0 19px;
+    color: #74645a;
+    font-size: clamp(14px, 1.25vw, 17px);
+    line-height: 1.7;
+}
+
+.mh-values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+}
+
+.mh-values > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid rgba(183, 119, 54, .16);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .68);
+    color: #75583d;
+    font-size: 11px;
+    font-weight: 750;
+    box-shadow: 0 5px 16px rgba(112, 73, 35, .045);
+}
+
+.mh-value-icon {
+    color: #a9672e;
+    font-size: 14px;
+}
+
+/* Large, sharp package illustration */
+.mh-product-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: min(100%, 580px);
+    height: clamp(245px, 35vh, 340px);
+    margin-top: auto;
+    margin-left: 0;
+}
+
+.mh-food-art {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: min(76%, 455px);
+    max-height: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 19px 22px rgba(83, 39, 17, .13));
+    transform-origin: 50% 84%;
+    animation: mh-product-float 5.8s ease-in-out infinite;
+}
+
+.mh-art-shadow {
+    position: absolute;
+    left: 10%;
+    bottom: 8px;
+    width: 66%;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(89, 48, 26, .12);
+    filter: blur(15px);
+    animation: mh-shadow-breathe 5.8s ease-in-out infinite;
+}
+
+.mh-spark {
+    position: absolute;
+    z-index: 3;
+    color: #c58b49;
+    font-size: 22px;
+    opacity: .75;
+    animation: mh-sparkle 3.6s ease-in-out infinite;
+}
+
+.mh-spark-one { left: 8%; top: 20%; }
+.mh-spark-two { left: 61%; top: 36%; animation-delay: 1.3s; }
+
+.mh-hero-foot {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-top: 0;
+    color: #88633e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+}
+
+.mh-foot-line {
+    width: 34px;
+    height: 2px;
+    background: #9c1d27;
+}
+
+/* Functional Frappe card — only the presentation is customized. */
+body:has(section.for-login) .login-content.page-card {
+    position: absolute !important;
+    top: 50% !important;
+    right: clamp(28px, 6.3vw, 105px) !important;
+    left: auto !important;
+    transform: translateY(-50%) !important;
+    width: min(410px, 34vw) !important;
+    max-width: 410px !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: calc(100vh - 44px) !important;
+    margin: 0 !important;
+    padding: clamp(25px, 3vw, 37px) !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+    border: 1px solid rgba(187, 145, 91, .20) !important;
+    border-radius: 25px !important;
+    background: rgba(255, 255, 255, .96) !important;
+    box-shadow: 0 24px 75px rgba(75, 26, 18, .13), 0 4px 16px rgba(75, 26, 18, .045) !important;
+    backdrop-filter: blur(14px);
+    z-index: 4 !important;
+    animation: mh-card-arrive .75s cubic-bezier(.2,.7,.2,1) both;
+}
+
+body:has(section.for-login) .login-content .app-logo { display: none !important; }
+
+body:has(section.for-login) .login-content.page-card::before {
+    content: "MH";
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 49px;
+    height: 49px;
+    flex: 0 0 49px;
+    margin-bottom: 0;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #8c1b26, #5b0b13);
+    color: #f7dfb1;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -.5px;
+    box-shadow: 0 8px 19px rgba(91, 11, 19, .18);
+}
+
+body:has(section.for-login) .login-content .page-card-head h4 {
+    color: var(--mh-wine) !important;
+    font-size: 29px !important;
+    line-height: 1.15;
+    font-weight: 850 !important;
+    letter-spacing: -.6px;
+}
+
+body:has(section.for-login) .login-content .page-card-subtitle {
+    color: var(--mh-muted) !important;
+    font-size: 13px !important;
+}
+
+body:has(section.for-login) .login-content label {
+    color: #46342d !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+}
+
+body:has(section.for-login) .login-content .form-control {
+    width: 100% !important;
+    min-height: 48px !important;
+    box-sizing: border-box !important;
+    padding: 11px 14px !important;
+    color: #382a25 !important;
+    border: 1px solid #e8ddd0 !important;
+    border-radius: 11px !important;
+    background: #fffdf9 !important;
+    box-shadow: none !important;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+body:has(section.for-login) .login-content .form-control:focus {
+    border-color: #8d2730 !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 4px rgba(116, 17, 27, .075) !important;
+}
+
+body:has(section.for-login) .login-content .email-field,
+body:has(section.for-login) .login-content .password-field,
+body:has(section.for-login) .login-content .page-card-body,
+body:has(section.for-login) .login-content .page-card-actions {
+    width: 100% !important;
+}
+
+body:has(section.for-login) .login-content .es-button[data-variant="solid"] {
+    width: 100%;
+    min-height: 49px;
+    border: 0 !important;
+    border-radius: 11px !important;
+    background: linear-gradient(110deg, #68101a, #951e29) !important;
+    color: #fff !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 8px 20px rgba(116, 17, 27, .16);
+    transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
+}
+
+body:has(section.for-login) .login-content .es-button[data-variant="solid"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 12px 24px rgba(116, 17, 27, .22);
+}
+
+body:has(section.for-login) .login-content a {
+    color: var(--mh-wine) !important;
+    font-weight: 700;
+}
+
+body:has(section.for-login) .login-content .sign-up-message {
+    color: #8b7b72 !important;
+}
+
+/* Motion */
+@keyframes mh-hero-reveal {
+    from { opacity: 0; translate: -14px 0; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes mh-card-arrive {
+    from { opacity: 0; transform: translate(18px, -50%); }
+    to { opacity: 1; transform: translate(0, -50%); }
+}
+
+@keyframes mh-product-float {
+    0%, 100% { transform: translateY(0) rotate(-.6deg); }
+    50% { transform: translateY(-11px) rotate(.7deg); }
+}
+
+@keyframes mh-shadow-breathe {
+    0%, 100% { transform: scaleX(1); opacity: .75; }
+    50% { transform: scaleX(.88); opacity: .42; }
+}
+
+@keyframes mh-sparkle {
+    0%, 100% { opacity: .25; transform: translateY(4px) scale(.8) rotate(0); }
+    50% { opacity: .95; transform: translateY(-7px) scale(1.12) rotate(25deg); }
+}
+
+/* Compact laptop screens */
+@media (max-height: 760px) and (min-width: 901px) {
+    .mh-auth-hero { height: 94vh !important; min-height: 0; }
+    .mh-brand-lockup { margin-bottom: 22px; }
+    .mh-hero-copy h1 { font-size: clamp(42px, 4.5vw, 61px); }
+    .mh-hero-copy > p { margin: 12px 0; }
+    .mh-product-stage { height: 29vh; min-height: 185px; }
+    body:has(section.for-login) .login-content.page-card { padding: 24px !important; }
+}
+
+/* Tablet/mobile: stack hero above form; never cover form controls. */
+@media (max-width: 900px) {
+    body:has(section.for-login) section.for-login,
+    body:has(section.for-login) section.for-signup,
+    body:has(section.for-login) section.for-forgot,
+    body:has(section.for-login) section.for-login-with-email-link,
+    body:has(section.for-login) section.for-email-login {
+        min-height: 100vh !important;
+        padding: 25px 18px 35px !important;
+        overflow: visible !important;
+    }
+
+    .mh-auth-hero {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: min(100%, 620px) !important;
+        height: auto !important;
+        min-height: 0;
+        margin: 0 auto 22px !important;
+    }
+
+    .mh-brand-lockup { margin-bottom: 22px; }
+    .mh-hero-copy h1 { font-size: clamp(38px, 8vw, 56px); letter-spacing: -2px; }
+    .mh-hero-copy > p { max-width: 540px; }
+    .mh-product-stage { height: clamp(180px, 36vw, 260px); margin-top: 12px; }
+    .mh-food-art { width: min(72%, 340px); }
+
+    body:has(section.for-login) .login-content.page-card {
+        position: relative !important;
+        top: auto !important;
+        right: auto !important;
+        left: auto !important;
+        transform: none !important;
+        width: min(100%, 460px) !important;
+        max-width: 460px !important;
+        max-height: none !important;
+        margin: 0 auto !important;
+    }
+}
+
+@media (max-width: 520px) {
+    body:has(section.for-login) section.for-login,
+    body:has(section.for-login) section.for-signup,
+    body:has(section.for-login) section.for-forgot,
+    body:has(section.for-login) section.for-login-with-email-link {
+        padding: 20px 14px 28px !important;
+    }
+
+    .mh-brand-lockup { margin-bottom: 18px; }
+    .mh-brand-name { font-size: 14px; }
+    .mh-hero-copy h1 { font-size: 39px; }
+    .mh-hero-copy > p { font-size: 14px; margin: 12px 0; }
+    .mh-values { gap: 7px; }
+    .mh-values > span { padding: 8px 11px; font-size: 10px; }
+    .mh-product-stage { height: 190px; }
+    .mh-food-art { width: min(83%, 300px); }
+    body:has(section.for-login) .login-content.page-card { padding: 23px !important; border-radius: 20px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mh-auth-hero, .mh-food-art, .mh-art-shadow, .mh-spark,
+    body:has(section.for-login) .login-content.page-card {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   MALABAR HARVEST - CENTER DECORATIVE DESIGN
+   ========================================= */
+
+/* Decorative dotted gold halo in the empty center */
+body:has(section.for-login) section.for-login:not(.hide)::before,
+body:has(section.for-login) section.for-signup:not(.hide)::before,
+body:has(section.for-login) section.for-forgot:not(.hide)::before,
+body:has(section.for-login) section.for-login-with-email-link:not(.hide)::before,
+body:has(section.for-login) section.for-email-login:not(.hide)::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 48%;
+    top: 43%;
+    width: 270px;
+    height: 270px;
+    border: 1px solid rgba(183,119,54,.15);
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, rgba(183,119,54,.30) 1.2px, transparent 1.8px);
+    background-size: 19px 19px;
+    -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+    mask-image: radial-gradient(circle, #000 35%, transparent 72%);
+    opacity: .65;
+    z-index: 0;
+    pointer-events: none;
+    animation: mh-halo-float 9s ease-in-out infinite;
+}
+
+/* Subtle bottom burgundy wave */
+body:has(section.for-login) section.for-login:not(.hide)::after,
+body:has(section.for-login) section.for-signup:not(.hide)::after,
+body:has(section.for-login) section.for-forgot:not(.hide)::after,
+body:has(section.for-login) section.for-login-with-email-link:not(.hide)::after,
+body:has(section.for-login) section.for-email-login:not(.hide)::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: -5%;
+    bottom: -100px;
+    width: 110%;
+    height: 185px;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(
+        110deg,
+        rgba(116,17,27,.10),
+        rgba(183,119,54,.10),
+        rgba(116,17,27,.06)
+    );
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Botanical line-art between the hero and login card */
+.mh-auth-hero {
+    overflow: visible !important;
+}
+
+.mh-auth-hero::before {
+    content: "";
+    position: absolute;
+    left: calc(100% + 30px);
+    top: 22%;
+    width: 145px;
+    height: 190px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 220' fill='none' stroke='%23b77736' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M20 200 Q85 130 155 20 M52 168 Q20 133 19 110 Q49 119 52 168 M80 135 Q65 93 92 72 Q112 103 80 135 M112 91 Q111 48 143 35 Q155 66 112 91 M45 175 Q81 181 95 205 Q62 207 45 175'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: contain;
+    opacity: .38;
+    pointer-events: none;
+    animation: mh-leaf-drift 7s ease-in-out infinite;
+}
+
+/* Decorative brand seal */
+.mh-auth-hero::after {
+    content: "✦  FROM MALABAR WITH LOVE  ✦";
+    position: absolute;
+    left: calc(100% + 15px);
+    top: 61%;
+    width: 205px;
+    padding: 12px 8px;
+    box-sizing: border-box;
+    text-align: center;
+    color: #926238;
+    background: rgba(255,255,255,.65);
+    border: 1px solid rgba(183,119,54,.22);
+    border-radius: 50px;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.1px;
+    box-shadow: 0 8px 25px rgba(91,7,11,.045);
+    animation: mh-seal-float 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Animation */
+@keyframes mh-halo-float {
+    0%,100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-13px) rotate(8deg); }
+}
+
+@keyframes mh-leaf-drift {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+@keyframes mh-seal-float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+}
+
+/* Keep the central decoration away from the login card on smaller screens */
+@media (max-width: 1200px) {
+    .mh-auth-hero::before,
+    .mh-auth-hero::after {
+        display: none;
+    }
+
+    body:has(section.for-login) section.for-login::before,
+    body:has(section.for-login) section.for-signup::before,
+    body:has(section.for-login) section.for-forgot::before,
+    body:has(section.for-login) section.for-login-with-email-link::before {
+        display: none !important;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .mh-auth-hero::before,
+    .mh-auth-hero::after,
+    body:has(section.for-login) section::before {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   MALABAR HARVEST - CENTRAL BRAND SHOWCASE
+   ========================================== */
+
+/* Remove older experimental decorations */
+.mh-auth-hero::before,
+.mh-auth-hero::after {
+    display: none !important;
+    content: none !important;
+}
+
+body:has(.for-login) section.for-login::before,
+body:has(.for-login) section.for-login::after,
+body:has(.for-login) section.for-signup::before,
+body:has(.for-login) section.for-signup::after,
+body:has(.for-login) section.for-forgot::before,
+body:has(.for-login) section.for-forgot::after,
+body:has(.for-login) section.for-login-with-email-link::before,
+body:has(.for-login) section.for-login-with-email-link::after,
+body:has(.for-login) section.for-email-login::before,
+body:has(.for-login) section.for-email-login::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Central feature column */
+.mh-center-showcase {
+    position: absolute !important;
+    left: 51.5%;
+    top: 51%;
+    transform: translateY(-50%);
+
+    width: 270px;
+    max-width: 270px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+
+    z-index: 2;
+    pointer-events: none;
+
+    animation: mh-showcase-arrive 1s ease both;
+}
+
+/* Floating MH emblem */
+.mh-center-orbit {
+    position: relative;
+    width: 66px;
+    height: 66px;
+    margin-left: 4px;
+    margin-bottom: 3px;
+    animation: mh-orbit-float 5s ease-in-out infinite;
+}
+
+.mh-orbit-ring {
+    position: absolute;
+    inset: 7px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(151, 99, 48, .30);
+    border-radius: 50%;
+
+    background: linear-gradient(145deg, #fffaf0, #f1dfc2);
+    box-shadow: 0 8px 22px rgba(91, 7, 11, .09);
+
+    color: #790d18;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.mh-orbit-ring::before {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 1px dashed rgba(151, 99, 48, .28);
+    border-radius: 50%;
+}
+
+.mh-star {
+    position: absolute;
+    color: #bd8847;
+    font-size: 17px;
+}
+
+.mh-star-one {
+    top: -8px;
+    right: 5px;
+    animation: mh-star-twinkle 2.5s infinite;
+}
+
+.mh-star-two {
+    bottom: 0;
+    left: -7px;
+    animation: mh-star-twinkle 3s infinite .5s;
+}
+
+.mh-star-three {
+    top: 25px;
+    right: -10px;
+    font-size: 10px;
+    animation: mh-star-twinkle 2s infinite 1s;
+}
+
+/* Heading */
+.mh-center-heading {
+    padding-left: 3px;
+}
+
+.mh-center-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 9px;
+
+    color: #927044;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+}
+
+.mh-center-eyebrow span {
+    width: 19px;
+    height: 2px;
+    background: #8d1720;
+}
+
+.mh-center-heading h2 {
+    margin: 0;
+    color: #5b070b;
+    font-size: 25px;
+    line-height: 1.12;
+    font-weight: 850;
+    letter-spacing: -.8px;
+}
+
+.mh-center-heading h2 em {
+    color: #b77a39;
+    font-style: normal;
+}
+
+.mh-center-heading p {
+    margin: 9px 0 0;
+    color: #887566;
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+/* Feature cards */
+.mh-center-features {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mh-feature-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    min-height: 61px;
+    padding: 9px 12px;
+
+    border: 1px solid rgba(183, 122, 57, .15);
+    border-radius: 14px;
+
+    background: rgba(255, 252, 246, .77);
+    box-shadow: 0 6px 20px rgba(91, 7, 11, .035);
+    backdrop-filter: blur(8px);
+
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.mh-feature-row:nth-child(2) {
+    margin-left: 9px;
+    width: calc(100% - 9px);
+}
+
+.mh-feature-row:nth-child(3) {
+    margin-left: 3px;
+    width: calc(100% - 3px);
+}
+
+.mh-feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    border-radius: 11px;
+    background: #f5e8d3;
+    color: #8c531f;
+}
+
+.mh-feature-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.mh-feature-row strong,
+.mh-feature-row span {
+    display: block;
+}
+
+.mh-feature-row strong {
+    color: #5b070b;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.mh-feature-row div:last-child span {
+    margin-top: 4px;
+    color: #907c6a;
+    font-size: 9px;
+}
+
+/* Small footer label */
+.mh-center-footer {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 1px;
+    padding-left: 3px;
+
+    color: #98784f;
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.05px;
+    white-space: nowrap;
+}
+
+.mh-center-footer span {
+    width: 13px;
+    height: 1px;
+    background: #b77a39;
+}
+
+/* Motion */
+@keyframes mh-showcase-arrive {
+    from {
+        opacity: 0;
+        translate: 12px 0;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes mh-orbit-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes mh-star-twinkle {
+    0%, 100% {
+        opacity: .35;
+        scale: .85;
+    }
+    50% {
+        opacity: 1;
+        scale: 1.2;
+    }
+}
+
+/* Keep the layout clear on smaller displays */
+@media (max-width: 1450px) {
+    .mh-center-showcase {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mh-center-showcase,
+    .mh-center-orbit,
+    .mh-star {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   MALABAR HARVEST - PREMIUM ANIMATED DETAILS
+   ========================================== */
+
+/* Glass-style central showcase */
+.mh-center-showcase {
+    width: 300px !important;
+    max-width: 300px !important;
+    padding: 19px 16px !important;
+    box-sizing: border-box !important;
+    gap: 15px !important;
+
+    border: 1px solid rgba(183,122,57,.17);
+    border-radius: 25px;
+
+    background: rgba(255,251,243,.42);
+    backdrop-filter: blur(7px);
+
+    box-shadow:
+        0 18px 45px rgba(91,7,11,.045),
+        inset 0 1px 0 rgba(255,255,255,.75);
+
+    animation: mh-panel-arrive 1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+/* Soft golden light behind the showcase */
+.mh-center-showcase::before {
+    content: "";
+    position: absolute;
+    inset: -35px;
+    z-index: -1;
+    border-radius: 40px;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(216,166,91,.16),
+            transparent 65%
+        );
+
+    animation: mh-light-breathe 7s ease-in-out infinite;
+}
+
+/* Rotating decorative ring around MH emblem */
+.mh-center-orbit {
+    animation: mh-emblem-float 5s ease-in-out infinite;
+}
+
+.mh-orbit-ring::after {
+    content: "";
+    position: absolute;
+    inset: -11px;
+    border: 1px solid transparent;
+    border-top-color: rgba(183,122,57,.65);
+    border-right-color: rgba(183,122,57,.20);
+    border-radius: 50%;
+
+    animation: mh-ring-spin 14s linear infinite;
+}
+
+/* Feature card entrance animation */
+.mh-feature-row {
+    position: relative;
+    overflow: hidden;
+
+    border: 1px solid rgba(183,122,57,.17);
+    background: rgba(255,253,248,.88);
+
+    box-shadow:
+        0 7px 18px rgba(91,7,11,.035),
+        inset 0 1px 0 rgba(255,255,255,.9);
+
+    animation: mh-feature-enter .75s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.mh-feature-row:nth-child(1) {
+    animation-delay: .2s;
+}
+
+.mh-feature-row:nth-child(2) {
+    animation-delay: .4s;
+}
+
+.mh-feature-row:nth-child(3) {
+    animation-delay: .6s;
+}
+
+/* Soft golden icon tiles */
+.mh-feature-icon {
+    background: linear-gradient(145deg,#fff4df,#efd9b7);
+    border: 1px solid rgba(183,122,57,.12);
+
+    box-shadow: 0 5px 13px rgba(183,122,57,.10);
+}
+
+.mh-feature-icon svg {
+    animation: mh-icon-float 3.5s ease-in-out infinite;
+}
+
+.mh-feature-row:nth-child(2) .mh-feature-icon svg {
+    animation-delay: .5s;
+}
+
+.mh-feature-row:nth-child(3) .mh-feature-icon svg {
+    animation-delay: 1s;
+}
+
+/* Animated gold light sweep */
+.mh-feature-row::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -80%;
+    width: 35%;
+    height: 200%;
+
+    transform: rotate(20deg);
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.65),
+        transparent
+    );
+
+    animation: mh-card-shimmer 6s ease-in-out infinite;
+}
+
+.mh-feature-row:nth-child(2)::after {
+    animation-delay: 1.5s;
+}
+
+.mh-feature-row:nth-child(3)::after {
+    animation-delay: 3s;
+}
+
+/* Heading reveal */
+.mh-center-heading {
+    animation: mh-heading-enter .8s ease both;
+    animation-delay: .2s;
+}
+
+.mh-center-footer {
+    animation: mh-footer-glow 4s ease-in-out infinite;
+}
+
+/* Twinkling decorative stars */
+.mh-star {
+    text-shadow: 0 0 12px rgba(183,122,57,.35);
+}
+
+/* Animation definitions */
+@keyframes mh-panel-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(-47%) translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+    }
+}
+
+@keyframes mh-light-breathe {
+    0%,100% {
+        opacity: .45;
+        transform: scale(.94);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes mh-emblem-float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes mh-ring-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes mh-feature-enter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mh-icon-float {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes mh-card-shimmer {
+    0%,65% {
+        left: -80%;
+    }
+    100% {
+        left: 150%;
+    }
+}
+
+@keyframes mh-heading-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mh-footer-glow {
+    0%,100% { opacity: .65; }
+    50% { opacity: 1; }
+}
+
+/* Respect accessibility preferences */
+@media (prefers-reduced-motion: reduce) {
+    .mh-center-showcase,
+    .mh-center-showcase *,
+    .mh-center-showcase::before {
+        animation: none !important;
+    }
+}
+
+
+/* ==========================================
+   MALABAR HARVEST - UPPER ART DIRECTION
+   ========================================== */
+
+.mh-upper-decor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Elegant botanical corner */
+.mh-upper-vine {
+    position: absolute;
+    top: -12px;
+    right: 2%;
+    width: clamp(190px, 23vw, 330px);
+    opacity: .58;
+    transform-origin: top right;
+    animation: mh-vine-swing 8s ease-in-out infinite;
+}
+
+.mh-upper-vine svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.mh-vine-leaf {
+    transform-box: fill-box;
+    transform-origin: bottom center;
+    animation: mh-leaf-sway 5s ease-in-out infinite;
+}
+
+.leaf-b { animation-delay: .5s; }
+.leaf-c { animation-delay: 1s; }
+.leaf-d { animation-delay: 1.5s; }
+.leaf-e { animation-delay: 2s; }
+.leaf-f { animation-delay: 2.5s; }
+
+/* Small circular brand ornament */
+.mh-upper-medallion {
+    position: absolute;
+    left: 65%;
+    top: 9%;
+    width: 112px;
+    height: 112px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border-radius: 50%;
+    background: radial-gradient(circle,rgba(255,251,241,.86),rgba(246,228,197,.24));
+    border: 1px solid rgba(183,122,57,.22);
+    box-shadow: 0 10px 35px rgba(115,67,25,.055);
+    animation: mh-medallion-float 6s ease-in-out infinite;
+}
+
+.mh-medallion-core {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: linear-gradient(145deg,#5b070b,#a21c2b);
+    color: #f9dfa6;
+    font-size: 15px;
+    font-weight: 900;
+    box-shadow: 0 7px 18px rgba(91,7,11,.2);
+}
+
+.mh-upper-medallion small {
+    color: #977044;
+    font-size: 6px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.mh-medallion-orbit {
+    position: absolute;
+    inset: -8px;
+    border: 1px dashed rgba(183,122,57,.48);
+    border-radius: 50%;
+    animation: mh-orbit-rotate 24s linear infinite;
+}
+
+.mh-medallion-orbit::before,
+.mh-medallion-orbit::after {
+    content: "✦";
+    position: absolute;
+    color: #b77a39;
+    font-size: 12px;
+}
+
+.mh-medallion-orbit::before {
+    top: 5px;
+    right: 20px;
+}
+
+.mh-medallion-orbit::after {
+    left: 5px;
+    bottom: 19px;
+}
+
+/* Fine gold decorative curve */
+.mh-upper-swoosh {
+    position: absolute;
+    left: 48%;
+    top: 4%;
+    width: 125px;
+    height: 55px;
+    border-top: 1px solid rgba(183,122,57,.34);
+    border-radius: 50%;
+    transform: rotate(-18deg);
+    animation: mh-swoosh-drift 7s ease-in-out infinite;
+}
+
+/* Floating gold particles */
+.mh-upper-particle {
+    position: absolute;
+    color: #bd8a4b;
+    text-shadow: 0 0 12px rgba(189,138,75,.35);
+    animation: mh-particle-twinkle 3.5s ease-in-out infinite;
+}
+
+.particle-a { left: 53%; top: 8%; font-size: 17px; }
+.particle-b { left: 59%; top: 24%; font-size: 20px; animation-delay: .7s; }
+.particle-c { left: 74%; top: 8%; font-size: 13px; animation-delay: 1.2s; }
+.particle-d { right: 8%; top: 27%; font-size: 19px; animation-delay: 1.8s; }
+.particle-e { left: 46%; top: 23%; font-size: 35px; animation-delay: .4s; }
+
+/* Tiny floating leaves */
+.mh-floating-leaf {
+    position: absolute;
+    width: 13px;
+    height: 23px;
+    border: 1px solid rgba(153,117,68,.42);
+    border-radius: 100% 0 100% 0;
+    background: rgba(183,122,57,.055);
+    animation: mh-floating-leaf 8s ease-in-out infinite;
+}
+
+.floating-leaf-a { left: 51%; top: 35%; }
+.floating-leaf-b { left: 77%; top: 17%; animation-delay: 2s; transform: rotate(45deg); }
+.floating-leaf-c { right: 17%; top: 10%; animation-delay: 4s; transform: rotate(80deg); }
+
+/* Animation definitions */
+@keyframes mh-vine-swing {
+    0%,100% { transform: rotate(-1deg); }
+    50% { transform: rotate(2deg); }
+}
+
+@keyframes mh-leaf-sway {
+    0%,100% { transform: rotate(0deg); }
+    50% { transform: rotate(5deg); }
+}
+
+@keyframes mh-medallion-float {
+    0%,100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+}
+
+@keyframes mh-orbit-rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes mh-swoosh-drift {
+    0%,100% { translate: 0 0; opacity: .4; }
+    50% { translate: 9px -5px; opacity: .85; }
+}
+
+@keyframes mh-particle-twinkle {
+    0%,100% { opacity: .25; scale: .75; }
+    50% { opacity: .95; scale: 1.18; }
+}
+
+@keyframes mh-floating-leaf {
+    0%,100% { translate: 0 0; rotate: -12deg; opacity: .35; }
+    50% { translate: 12px -17px; rotate: 15deg; opacity: .85; }
+}
+
+/* Keep decoration away from the form on smaller screens */
+@media (max-width: 1200px) {
+    .mh-upper-medallion {
+        left: 68%;
+        top: 5%;
+        scale: .8;
+    }
+
+    .mh-upper-vine {
+        width: 180px;
+        opacity: .35;
+    }
+
+    .mh-upper-swoosh,
+    .mh-floating-leaf {
+        display: none;
+    }
+}
+
+@media (max-width: 800px) {
+    .mh-upper-decor {
+        display: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .mh-upper-decor *,
+    .mh-upper-decor {
+        animation: none !important;
+    }
+}
+
+
+/* Final upper-section refinement */
+
+.mh-upper-medallion {
+    display: none !important;
+}
+
+/* Elegant orbital decoration */
+.mh-upper-decor::before {
+    content: "";
+    position: absolute;
+    left: 54%;
+    top: -180px;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(183,122,57,.16);
+    border-radius: 50%;
+    animation: mh-orbit-rotate 55s linear infinite;
+}
+
+.mh-upper-decor::after {
+    content: "";
+    position: absolute;
+    left: 57%;
+    top: -145px;
+    width: 315px;
+    height: 315px;
+    border: 1px dashed rgba(183,122,57,.14);
+    border-radius: 50%;
+    animation: mh-orbit-rotate 75s linear infinite reverse;
+}
+
+/* Make the botanical artwork more visible */
+.mh-upper-vine {
+    width: clamp(230px, 25vw, 360px);
+    opacity: .72;
+}
+
+/* Gentle sparkle movement */
+.mh-upper-particle {
+    filter: drop-shadow(0 0 5px rgba(190,139,73,.3));
+}
+
+
+/* Remove the empty orbital circles */
+.mh-upper-decor::before {
+    content: "" !important;
+    position: absolute;
+    left: 55%;
+    top: 7%;
+    width: 155px;
+    height: 180px;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 190' fill='none' stroke='%23b77a39' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M20 180 Q75 100 135 10'/%3E%3Cpath d='M48 143 Q15 112 12 88 Q43 96 48 143Z'/%3E%3Cpath d='M67 116 Q57 80 83 58 Q103 88 67 116Z'/%3E%3Cpath d='M91 80 Q91 43 120 30 Q134 60 91 80Z'/%3E%3Cpath d='M37 158 Q69 153 84 176 Q55 183 37 158Z'/%3E%3C/svg%3E");
+
+    background-size: contain;
+    background-repeat: no-repeat;
+    border: none !important;
+    border-radius: 0 !important;
+    opacity: .35;
+    animation: mh-leaf-drift 8s ease-in-out infinite;
+}
+
+.mh-upper-decor::after {
+    content: "✦       ✧       ✦" !important;
+    position: absolute;
+    left: 67%;
+    top: 17%;
+    width: 160px;
+    height: auto;
+    border: none !important;
+    border-radius: 0 !important;
+    background: none !important;
+    color: #b77a39;
+    font-size: 17px;
+    letter-spacing: 15px;
+    opacity: .45;
+    animation: mh-particle-twinkle 4s ease-in-out infinite;
+}
+
+
+/* ==========================================
+   MALABAR HARVEST - GOLDEN WHEAT ANIMATION
+   ========================================== */
+
+.mh-wheat-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Flowing decorative curves */
+.mh-orbit-lines {
+    position: absolute;
+    top: 2%;
+    left: 39%;
+    width: 42%;
+    height: 44%;
+    opacity: .32;
+}
+
+.mh-orbit-lines svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.mh-flow-line {
+    fill: none;
+    stroke: #b77a39;
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: mh-line-reveal 8s ease-in-out infinite alternate;
+}
+
+.mh-flow-line:nth-child(2) {
+    animation-delay: 1.5s;
+    opacity: .65;
+}
+
+.mh-flow-line:nth-child(3) {
+    animation-delay: 3s;
+    opacity: .55;
+}
+
+/* Wheat artwork */
+.mh-wheat-sprig {
+    position: absolute;
+    width: 115px;
+    height: 215px;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 5px 9px rgba(153, 103, 42, .08));
+}
+
+.mh-wheat-sprig svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.mh-wheat-stem {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: mh-wheat-grow 7s ease-in-out infinite alternate;
+}
+
+.mh-wheat-one {
+    left: 43%;
+    top: 2%;
+    transform: rotate(-15deg) scale(.85);
+    opacity: .52;
+    animation: mh-wheat-sway-one 7s ease-in-out infinite;
+}
+
+.mh-wheat-two {
+    left: 70%;
+    top: 1%;
+    transform: rotate(17deg) scale(.72);
+    opacity: .35;
+    animation: mh-wheat-sway-two 8s ease-in-out infinite;
+}
+
+.mh-wheat-three {
+    left: 47%;
+    top: 28%;
+    transform: rotate(-25deg) scale(.55);
+    opacity: .20;
+    animation: mh-wheat-sway-three 9s ease-in-out infinite;
+}
+
+/* Floating gold sparkles */
+.mh-wheat-sparkles {
+    position: absolute;
+    inset: 0;
+}
+
+.mh-wheat-sparkles span {
+    position: absolute;
+    color: #bd8a4b;
+    text-shadow: 0 0 12px rgba(183, 122, 57, .3);
+    animation: mh-wheat-twinkle 4s ease-in-out infinite;
+}
+
+.mh-wheat-sparkles span:nth-child(1) {
+    left: 45%;
+    top: 13%;
+    font-size: 16px;
+}
+
+.mh-wheat-sparkles span:nth-child(2) {
+    left: 67%;
+    top: 23%;
+    font-size: 20px;
+    animation-delay: .8s;
+}
+
+.mh-wheat-sparkles span:nth-child(3) {
+    left: 76%;
+    top: 13%;
+    font-size: 12px;
+    animation-delay: 1.6s;
+}
+
+.mh-wheat-sparkles span:nth-child(4) {
+    left: 49%;
+    top: 30%;
+    font-size: 35px;
+    animation-delay: .5s;
+}
+
+.mh-wheat-sparkles span:nth-child(5) {
+    left: 64%;
+    top: 39%;
+    font-size: 15px;
+    animation-delay: 2s;
+}
+
+.mh-wheat-sparkles span:nth-child(6) {
+    left: 80%;
+    top: 32%;
+    font-size: 17px;
+    animation-delay: 2.5s;
+}
+
+/* Animation definitions */
+@keyframes mh-line-reveal {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes mh-wheat-grow {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes mh-wheat-sway-one {
+    0%,100% { rotate: -2deg; }
+    50% { rotate: 3deg; }
+}
+
+@keyframes mh-wheat-sway-two {
+    0%,100% { rotate: 3deg; }
+    50% { rotate: -3deg; }
+}
+
+@keyframes mh-wheat-sway-three {
+    0%,100% { rotate: -4deg; }
+    50% { rotate: 4deg; }
+}
+
+@keyframes mh-wheat-twinkle {
+    0%,100% {
+        opacity: .22;
+        scale: .75;
+    }
+    50% {
+        opacity: .9;
+        scale: 1.2;
+    }
+}
+
+/* Keep decoration subtle on smaller screens */
+@media (max-width: 1450px) {
+    .mh-wheat-two,
+    .mh-wheat-three,
+    .mh-orbit-lines {
+        display: none;
+    }
+}
+
+@media (max-width: 800px) {
+    .mh-wheat-layer {
+        display: none;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .mh-wheat-layer *,
+    .mh-wheat-layer {
+        animation: none !important;
+    }
+}
+

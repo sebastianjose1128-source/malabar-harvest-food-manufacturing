@@ -279,3 +279,39 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Customer portal: Cash on Delivery shopping cart integration
+web_include_js = [
+    "/assets/malabar_food_manufacturing/js/cod_cart.js",
+    "/assets/malabar_food_manufacturing/js/customer_auth.js",
+    "/assets/malabar_food_manufacturing/js/customer_auth_details.js",
+    "/assets/malabar_food_manufacturing/js/customer_portal.js"
+]
+
+# Malabar Harvest customer login and signup styling
+web_include_css = [
+    "/assets/malabar_food_manufacturing/css/customer_auth.css",
+    "/assets/malabar_food_manufacturing/css/customer_auth_reference.css",
+    "/assets/malabar_food_manufacturing/css/customer_portal.css"
+]
+
+# Customer portal address creation
+override_whitelisted_methods = {
+    "webshop.webshop.shopping_cart.cart.add_new_address":
+        "malabar_food_manufacturing.portal.add_customer_address"
+}
+
+# Finished Goods stock shortage calculation for Production Plan
+extend_doctype_class = {
+    "Production Plan": [
+        "malabar_food_manufacturing.production_plan.ProductionPlanStockShortageMixin"
+    ]
+}
+
+# MALABAR HARVEST POS THEME ASSETS (managed by install_pos_theme.py)
+app_include_js = list(dict.fromkeys(globals().get("app_include_js", []) + [
+    "/assets/malabar_food_manufacturing/js/pos_branding.js",
+]))
+app_include_css = list(dict.fromkeys(globals().get("app_include_css", []) + [
+    "/assets/malabar_food_manufacturing/css/pos_branding.css",
+]))
